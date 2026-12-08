@@ -1,5 +1,5 @@
 {
-  "name": "@gd/api-client",
+  "name": "@orvyx-crm/api-client",
   "version": "0.0.0",
   "private": true,
   "description": "Typed fetch client over the generated API types. No runtime dependencies.",
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@gd/api-types": "workspace:*"
+    "@orvyx-crm/api-types": "workspace:*"
   },
   "devDependencies": {
     "typescript": "catalog:"

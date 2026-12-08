@@ -1,5 +1,5 @@
 {
-  "name": "gd-business-site",
+  "name": "orvyx-crm",
   "private": true,
   "packageManager": "pnpm@12.18.0",
   "engines": {
@@ -8,6 +8,6 @@
   "scripts": {
     "build": "pnpm -r --if-present build",
     "typecheck": "pnpm -r --if-present typecheck",
-    "generate:types": "pnpm --filter @gd/api-types generate"
+    "generate:types": "pnpm --filter @orvyx-crm/api-types generate"
   }
 }

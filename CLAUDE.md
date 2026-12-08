@@ -1,8 +1,8 @@
-# gd-webapp-starter
+# orvyx-crm
 
 ## Repo map
 - `api/` — Laravel API (PHP 8.5, PostgreSQL 18; cache, sessions and queue use the database)
-- `web/admin` — Vite + React admin app
+- `web/admin` — Vite + React app
 - `packages/` — shared packages
 - `docker/` — Dockerfiles and compose config
 - `docs/` — PHASES.md, VERSIONS.md, ENV.md, DECISIONS.md, PATTERNS.md
@@ -29,7 +29,7 @@
 1) Start from an up-to-date main (`git checkout main && git pull origin main`); create the branch `feature/phase-<no>-<task-name-in-kebab-case>` (listed in docs/PHASES.md).
 2) Work only on that branch. Commit with plain messages ("phase N: title" plus an optional short body); no Claude signature, trailer or attribution anywhere.
 3) When `sh scripts/check.sh` passes, tick docs/PHASES.md, commit and `git push -u origin <branch>`.
-4) Give the pull request link to main (https://github.com/sadrulhossain/gd-webapp-starter/compare/main...<branch>?expand=1, or `gh pr create --base main` with a plain title and body) and ask: "Please merge this pull request manually and tell me when the merge is done."
+4) Give the pull request link to main (https://github.com/sadrulhossain/orvyx-crm/compare/main...<branch>?expand=1, or `gh pr create --base main` with a plain title and body) and ask: "Please merge this pull request manually and tell me when the merge is done."
 5) Stop. Never merge the pull request, never push to main, never start the next phase without the confirmation.
 6) After the confirmation: switch to main, pull, start the next phase from step 1.
 "Commit and STOP" in a phase prompt means steps 3 to 5.

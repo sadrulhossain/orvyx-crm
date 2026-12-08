@@ -37,10 +37,10 @@ it('throttles repeated login attempts', function () {
 });
 
 it('ends the browser session and returns to the admin signed-out page', function () {
-    config(['access.oauth_admin_client.redirect_uri' => 'http://admin.example.test:31080/auth/callback']);
+    config(['access.oauth_admin_client.redirect_uri' => 'http://admin.example.test:32080/auth/callback']);
     $this->actingAs(User::factory()->create(), 'web');
 
-    $this->get('/logout')->assertRedirect('http://admin.example.test:31080/signed-out');
+    $this->get('/logout')->assertRedirect('http://admin.example.test:32080/signed-out');
 
     expect(Auth::guard('web')->check())->toBeFalse();
 });

@@ -195,7 +195,7 @@ importers:
 
   packages/api-client:
     dependencies:
-      '@gd/api-types':
+      '@orvyx-crm/api-types':
         specifier: workspace:*
         version: link:../api-types
     devDependencies:
@@ -216,10 +216,10 @@ importers:
 
   web/admin:
     dependencies:
-      '@gd/api-client':
+      '@orvyx-crm/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@gd/tokens':
+      '@orvyx-crm/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       '@tanstack/react-query':
@@ -289,13 +289,13 @@ importers:
 
   web/portal:
     dependencies:
-      '@gd/api-client':
+      '@orvyx-crm/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@gd/api-types':
+      '@orvyx-crm/api-types':
         specifier: workspace:*
         version: link:../../packages/api-types
-      '@gd/tokens':
+      '@orvyx-crm/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       next:

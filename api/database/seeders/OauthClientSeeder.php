@@ -22,7 +22,7 @@ class OauthClientSeeder extends Seeder
         $client = Passport::client()->newQuery()->find($id) ?? Passport::client()->forceFill(['id' => $id]);
 
         $client->forceFill([
-            'name' => 'Admin',
+            'name' => 'Orvyx CRM Admin',
             'secret' => null, // public client: PKCE instead of a secret
             'redirect_uris' => [$redirect],
             'grant_types' => ['authorization_code', 'refresh_token'],

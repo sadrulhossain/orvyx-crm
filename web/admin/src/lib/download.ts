@@ -1,4 +1,4 @@
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-crm/api-client'
 import { getValidToken } from '../auth/oauth'
 import { config } from './config'
 

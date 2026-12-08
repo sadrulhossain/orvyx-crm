@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { useRef, useState } from 'react'
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-crm/api-client'
 import { api } from '../api'
 import { checkImage, uploadFile } from '../lib/upload'
 import { toast } from './Toast'

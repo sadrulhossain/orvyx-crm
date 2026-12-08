@@ -1,6 +1,8 @@
 # Dev stack. Every service lists its own environment; no env_file.
+name: ${COMPOSE_PROJECT_NAME:-orvyx-crm}
+
 x-php: &php
-  image: ${COMPOSE_PROJECT_NAME}-php:${PHP_VERSION}
+  image: ${COMPOSE_PROJECT_NAME}-api:local
   build:
     context: ./docker/php
     args:
