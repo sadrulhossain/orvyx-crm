@@ -17,6 +17,10 @@ return new class extends Migration
             $table->unsignedInteger('sort')->default(0);
             $table->string('icon')->nullable();
             $table->string('path')->nullable();
+            // Hidden entries (and their children) leave /me/menus; the routes stay protected by permissions.
+            $table->boolean('active')->default(true);
+            // Created through the API; only these can have their path or permission edited, or be deleted.
+            $table->boolean('custom')->default(false);
             $table->timestamps();
 
             $table->index(['parent_id', 'sort']);

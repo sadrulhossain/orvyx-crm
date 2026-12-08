@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useState, type ReactNode } from 'react'
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-crm/api-client'
 import { api } from '../api'
 import { useAuth } from '../auth/store'
 import { blank, fieldErrors, payload } from '../lib/crud'

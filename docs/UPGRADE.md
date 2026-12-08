@@ -1,6 +1,6 @@
 # Upgrade
 
-Two kinds of upgrade: **your site to a newer release of this boilerplate**, and **the pinned software** (PHP, Node, nginx, PostgreSQL, packages). Both end the same way: back up, deploy, check.
+Two kinds of upgrade: **your site to a newer release**, and **the pinned software** (PHP, Node, nginx, PostgreSQL, packages). Both end the same way: back up, deploy, check.
 
 ## Before every upgrade
 
@@ -30,7 +30,7 @@ Finish with the checks from DEPLOY.md step 5, sign in to the admin and open the 
 
 ## Upgrade pinned software
 
-The single source of truth is [VERSIONS.md](VERSIONS.md): a **pin** (what we build against) and a **floor** (never go below). The routine, in a branch of your fork:
+The single source of truth is [VERSIONS.md](VERSIONS.md): a **pin** (what we build against) and a **floor** (never go below). The routine, in a branch:
 
 1. Look up the new version and its advisories (links are in the table). Never go below a floor.
 2. Change the pin in `docs/VERSIONS.md` (with source and date), then in `.env.example`, `.env.prod.example` (and your `.env` / `.env.prod`) for images, or in `composer.json` / `package.json` / `pnpm-workspace.yaml` for packages. Pins in package files are exact, no ranges.
@@ -61,9 +61,4 @@ Code rolls back this way; the **database does not**. If the release ran migratio
 sh scripts/restore.sh backups/<timestamp-before-upgrade>
 ```
 
-Migrations in this boilerplate are written to be additive, but a restore is the only guaranteed way back. This is why the backup comes first.
-
-## Updating the boilerplate itself in a fork
-
-Add the original repository as `upstream`, then `git fetch upstream --tags` and merge a tag (`git merge <tag>`). Conflicts are most likely in `docs/`, `packages/tokens/*.css`, `config/permissions.php`, `routes/api.php` and `DatabaseSeeder.php` (the `// <make:module ...>` markers are where your modules go).
-Keep your customisations in the files [CUSTOMIZE.md](CUSTOMIZE.md) names, and avoid editing shared code unless you must; that keeps merges small.
+Migrations here are written to be additive, but a restore is the only guaranteed way back. This is why the backup comes first.

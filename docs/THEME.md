@@ -1,6 +1,6 @@
-# Theme baseline (W0)
+# Theme baseline
 
-The admin styling is unchanged from the template `main`. Do not restyle it; extend with the same tokens and components.
+The admin styling is the inherited baseline. Do not restyle it; extend with the same tokens and components.
 
 - Tokens: `packages/tokens/base.css` (shared), `packages/tokens/admin.css` (Tailwind 4 `@theme`, light and dark via CSS variables: canvas, surface, ink, primary scale, danger).
 - Components in `web/admin/src/components`: `CrudPage`, `DataTable`, `FormField`, `ConfirmDialog`, `Toast`, `Icon`, `IconButton`, `ThemeToggle`, `Brand`, `Splash`, `ImagePanel`, `RichText`, `ToggleCell`, `BilingualField` (unused; the admin is English only).

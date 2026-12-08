@@ -11,16 +11,14 @@ import { NotFound } from './pages/errors'
 import { ProfilePage } from './pages/Profile'
 import { SettingsPage } from './pages/Settings'
 import { settings } from './settingsConfig'
-import { Showcase } from './showcase'
 
 /** Modules that need more than the plain page; everything else renders CrudPage directly. */
 const pages: Record<string, ComponentType<{ config: CrudConfig }>> = {}
 
 export const router = createBrowserRouter([
-  // Public: the OAuth redirect target, the post-logout page and the theme showcase.
+  // Public: the OAuth redirect target, and the post-logout page.
   { path: '/auth/callback', element: <Callback /> },
   { path: '/signed-out', element: <SignedOut /> },
-  { path: '/showcase', element: <Showcase /> },
 
   // Everything else needs a session; each page also needs its permission (403 otherwise).
   {

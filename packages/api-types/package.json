@@ -1,5 +1,5 @@
 {
-  "name": "@gd/api-types",
+  "name": "@orvyx-crm/api-types",
   "version": "0.0.0",
   "private": true,
   "description": "TypeScript types generated from openapi.json (Scramble export, see README).",

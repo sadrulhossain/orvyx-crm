@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-crm/api-client'
 import { api } from '../api'
 import { downloadFile } from '../lib/download'
 import { uploadFile } from '../lib/upload'

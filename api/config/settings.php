@@ -23,7 +23,7 @@ $days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 return [
 
     'settings' => [
-        'site_name' => ['type' => 'string', 'default' => 'My Business', 'public' => true, 'rules' => ['required', 'string', 'max:120']],
+        'site_name' => ['type' => 'string', 'default' => 'Orvyx CRM', 'public' => true, 'rules' => ['required', 'string', 'max:120']],
         'tagline' => ['type' => 'string', 'default' => 'Welcome', 'public' => true, 'rules' => ['nullable', 'string', 'max:255']],
         'logo' => ['type' => 'image', 'default' => null, 'public' => true],
         'favicon' => ['type' => 'image', 'default' => null, 'public' => true],

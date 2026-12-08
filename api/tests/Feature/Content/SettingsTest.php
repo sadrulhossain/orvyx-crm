@@ -23,7 +23,7 @@ it('shows the seeded defaults', function () {
 
     $this->getJson('/api/v1/settings')
         ->assertOk()
-        ->assertJsonPath('data.site_name', 'My Business')
+        ->assertJsonPath('data.site_name', 'Orvyx CRM')
         ->assertJsonPath('data.hours.mon.open', '09:00')
         ->assertJsonPath('data.hours.sun.closed', true)
         ->assertJsonPath('data.social_links', []);

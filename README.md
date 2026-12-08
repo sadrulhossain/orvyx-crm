@@ -1,7 +1,7 @@
-# gd-webapp-starter
+# orvyx-crm
 
-A starter for web applications: a Laravel API and a React admin app with users, roles, permissions, menus and settings.
-New products add their own modules on top. Admin is English only. Cache, queue and sessions use PostgreSQL (no Redis).
+A CRM for a small sales team: contacts, companies, leads, a deal pipeline, tasks and reports. A Laravel API and a React app.
+The CRM modules are being built phase by phase ([docs/PHASES.md](docs/PHASES.md)). English only. Cache, queue and sessions use PostgreSQL (no Redis).
 
 | Part | Where | Stack |
 |------|-------|-------|
@@ -16,7 +16,8 @@ Versions and their security floors: [docs/VERSIONS.md](docs/VERSIONS.md).
 You need Docker with Compose and a browser. Nothing else is installed on the host.
 
 ```sh
-git clone https://github.com/sadrulhossain/gd-webapp-starter.git && cd gd-webapp-starter
+git clone https://github.com/sadrulhossain/orvyx-crm.git && cd orvyx-crm
+cp api/.env.example api/.env
 cp .env.example .env     # then set APP_KEY=base64:<output of: openssl rand -base64 32> and change every change-me
 docker compose up -d --build --wait
 sh scripts/ensure-test-db.sh   # creates the testing database used by Pest
@@ -26,11 +27,11 @@ Then open (the `.localhost` names resolve to your machine in modern browsers; no
 
 | URL | What |
 |-----|------|
-| http://admin.gd-webapp-starter.localhost:31080 | Admin (sign in with the superadmin below) |
-| http://api.gd-webapp-starter.localhost:31080/docs/api | API reference (Scramble, dev only) |
-| http://localhost:31026 | Mailpit, catches outgoing mail |
+| http://admin.orvyx-crm.localhost:32080 | Admin (sign in with the superadmin below) |
+| http://api.orvyx-crm.localhost:32080/docs/api | API reference (Scramble, dev only) |
+| http://localhost:32026 | Mailpit, catches outgoing mail |
 
-First run only: set `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` and `OAUTH_ADMIN_REDIRECT_URI` in `api/.env` (copy `api/.env.example`), then
+First run only: set `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` and `OAUTH_ADMIN_REDIRECT_URI` in `api/.env` then
 `docker compose exec php php artisan migrate --seed`. Change every `change-me` in `.env`.
 
 Logo and favicon are uploaded in the admin under Settings; the built-in ones show until then.
@@ -57,7 +58,7 @@ Browser tests (Playwright, official image): `docker compose --profile e2e run --
 
 ## Production
 
-One VPS (1 vCPU / 1 GB is the minimum, 2 GB recommended: [docs/SIZING.md](docs/SIZING.md)), your domain, a TLS certificate.
+One VPS (1 vCPU / 1 GB is the minimum, 2 GB recommended), your domain, a TLS certificate.
 `docker-compose.prod.yml` serves the admin as built static files from nginx, publishes only ports 80 and 443,
 keeps PostgreSQL private and restarts everything on failure. Steps: [docs/DEPLOY.md](docs/DEPLOY.md). Backups: `sh scripts/backup.sh`.
 
@@ -65,7 +66,7 @@ keeps PostgreSQL private and restarts everything on failure. Steps: [docs/DEPLOY
 
 | File | Read it for |
 |------|-------------|
-| [docs/OVERVIEW.md](docs/OVERVIEW.md) | what the kit is and what ships in it |
+| [docs/OVERVIEW.md](docs/OVERVIEW.md) | what the product does |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | VPS setup, TLS, first deploy, backups, restore |
 | [docs/CUSTOMIZE.md](docs/CUSTOMIZE.md) | branding, new modules, new settings |
 | [docs/UPGRADE.md](docs/UPGRADE.md) | updating a running site, rollback |

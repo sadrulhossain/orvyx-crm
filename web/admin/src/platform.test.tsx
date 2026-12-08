@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-crm/api-client'
 import { activityText } from './components/ActivityFeed'
 import { fileSize } from './components/AttachmentPanel'
 import { importFailure } from './components/CsvImport'

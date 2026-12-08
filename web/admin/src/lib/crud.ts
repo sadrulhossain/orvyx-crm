@@ -1,4 +1,4 @@
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-crm/api-client'
 import type { CrudField } from '../components/CrudPage'
 
 /** Initial form values: each field's `initial`, a bilingual field's `_2nd` twin starts empty. */

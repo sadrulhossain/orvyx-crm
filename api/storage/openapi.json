@@ -6,7 +6,7 @@
     },
     "servers": [
         {
-            "url": "http://api.gd-webapp-starter.localhost:31080/api"
+            "url": "http://api.orvyx-crm.localhost:32080/api"
         }
     ],
     "paths": {

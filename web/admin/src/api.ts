@@ -1,4 +1,4 @@
-import { createClient } from '@gd/api-client'
+import { createClient } from '@orvyx-crm/api-client'
 import { getValidToken, refreshTokens } from './auth/oauth'
 import { useAuth } from './auth/store'
 import { config } from './lib/config'

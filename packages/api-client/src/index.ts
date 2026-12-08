@@ -1,4 +1,4 @@
-import type { paths } from '@gd/api-types'
+import type { paths } from '@orvyx-crm/api-types'
 
 /**
  * Typed fetch client. Paths, path/query params, request bodies and responses all come from
@@ -141,4 +141,4 @@ export function createClient(options: ClientOptions) {
 }
 
 export type ApiClient = ReturnType<typeof createClient>
-export type { components, paths } from '@gd/api-types'
+export type { components, paths } from '@orvyx-crm/api-types'

@@ -10,8 +10,8 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@gd/api-client": "workspace:*",
-    "@gd/tokens": "workspace:*",
+    "@orvyx-crm/api-client": "workspace:*",
+    "@orvyx-crm/tokens": "workspace:*",
     "@tanstack/react-query": "5.107.1",
     "@tiptap/pm": "3.33.1",
     "@tiptap/react": "3.33.1",

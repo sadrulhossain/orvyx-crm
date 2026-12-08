@@ -1,4 +1,4 @@
-import { ApiError } from '@gd/api-client'
+import { ApiError } from '@orvyx-crm/api-client'
 import { QueryClient } from '@tanstack/react-query'
 import { useAuth } from './auth/store'
 
