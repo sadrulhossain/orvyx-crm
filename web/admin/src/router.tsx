@@ -6,6 +6,7 @@ import { AppShell } from './layout/AppShell'
 import { modules } from './modules'
 import { AuditLogPage } from './pages/AuditLog'
 import { Callback, SignedOut } from './pages/auth'
+import { DealsPage } from './pages/Deals'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/errors'
 import { ProfilePage } from './pages/Profile'
@@ -13,7 +14,7 @@ import { SettingsPage } from './pages/Settings'
 import { settings } from './settingsConfig'
 
 /** Modules that need more than the plain page; everything else renders CrudPage directly. */
-const pages: Record<string, ComponentType<{ config: CrudConfig }>> = {}
+const pages: Record<string, ComponentType<{ config: CrudConfig }>> = { deals: DealsPage }
 
 export const router = createBrowserRouter([
   // Public: the OAuth redirect target, and the post-logout page.

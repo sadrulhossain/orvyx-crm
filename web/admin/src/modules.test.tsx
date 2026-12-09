@@ -148,3 +148,28 @@ describe('menus screen', () => {
     expect(filter({ permission_name: 'users.view' } as never)).toBe(false)
   })
 })
+
+describe('CRM modules', () => {
+  it('registers the six CRM screens', () => {
+    for (const key of ['leads', 'deals', 'companies', 'contacts', 'pipelines', 'tags']) expect(byKey(key)).toBeDefined()
+  })
+
+  it('tags: an edited row shows its tags as ids, a new row starts with none', () => {
+    const tags = byKey('contacts').fields.find((f) => f.name === 'tags')!
+    expect(tags.fromRow?.({ id: 1, tags: [{ id: 4, name: 'vip' }] })).toEqual(['4'])
+    expect(blank(byKey('contacts').fields)).toMatchObject({ tags: [] })
+  })
+
+  it('pipelines: stages are one field, sent as given', () => {
+    const f = byKey('pipelines').fields
+    expect(f.find((x) => x.name === 'stages')?.type).toBe('stages')
+    expect(payload(f, { name: 'Sales', is_default: false, stages: [{ name: 'New', probability: 10 }] })).toMatchObject({ stages: [{ name: 'New', probability: 10 }] })
+  })
+
+  it('leads: converting needs deals.create and is hidden once converted', () => {
+    const action = byKey('leads').rowActions![0]!
+    expect(action.permission).toBe('deals.create')
+    expect(action.show?.({ id: 1, status: 'converted' })).toBe(false)
+    expect(action.show?.({ id: 1, status: 'new' })).toBe(true)
+  })
+})

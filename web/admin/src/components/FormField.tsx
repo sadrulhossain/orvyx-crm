@@ -1,8 +1,9 @@
 import { useId } from 'react'
 import { Icon, ICON_OPTIONS } from './Icon'
+import { IconButton } from './IconButton'
 import { RichText } from './RichText'
 
-export type FieldType = 'text' | 'textarea' | 'number' | 'checkbox' | 'select' | 'password' | 'checkgroup' | 'richtext' | 'date' | 'datetime' | 'icon'
+export type FieldType = 'text' | 'textarea' | 'number' | 'checkbox' | 'select' | 'password' | 'checkgroup' | 'richtext' | 'date' | 'datetime' | 'icon' | 'stages'
 
 export interface FieldOption {
   value: string | number
@@ -66,6 +67,8 @@ export function FormField({ label, name, type = 'text', value, onChange, error, 
         ))}
       </select>
     )
+  } else if (type === 'stages') {
+    input = <StagesEditor value={Array.isArray(value) ? (value as Stage[]) : []} onChange={onChange} />
   } else if (type === 'checkgroup') {
     input = <CheckGroup id={id} name={name} label={label} value={Array.isArray(value) ? (value as string[]) : []} options={options ?? []} onChange={onChange} />
   } else if (type === 'checkbox') {
@@ -110,7 +113,7 @@ export function FormField({ label, name, type = 'text', value, onChange, error, 
 
   return (
     <div className={type === 'checkbox' ? 'flex items-center gap-2' : 'space-y-1'}>
-      <label htmlFor={type === 'checkgroup' ? undefined : id} className="block text-sm text-ink-muted">
+      <label htmlFor={type === 'checkgroup' || type === 'stages' ? undefined : id} className="block text-sm text-ink-muted">
         {label}
         {required && <span aria-hidden="true"> *</span>}
       </label>
@@ -199,6 +202,37 @@ function CheckGroup({
           ))}
         </tbody>
       </table>
+    </div>
+  )
+}
+
+export interface Stage {
+  id?: number
+  name: string
+  probability: number
+}
+
+/** The ordered stages of a pipeline: name and win probability per row, order is the array order. */
+function StagesEditor({ value, onChange }: { value: Stage[]; onChange: (value: unknown) => void }) {
+  const change = (i: number, patch: Partial<Stage>) => onChange(value.map((s, n) => (n === i ? { ...s, ...patch } : s)))
+  const swap = (i: number, j: number) => {
+    const next = [...value]
+    ;[next[i], next[j]] = [next[j]!, next[i]!]
+    onChange(next)
+  }
+
+  return (
+    <div className="space-y-2">
+      {value.map((s, i) => (
+        <div key={s.id ?? `new-${i}`} className="flex items-center gap-2">
+          <input aria-label={`Stage ${i + 1} name`} className={control} value={s.name} onChange={(e) => change(i, { name: e.target.value })} />
+          <input aria-label={`Stage ${i + 1} probability`} type="number" min={0} max={100} className={`${control} !w-24`} value={s.probability} onChange={(e) => change(i, { probability: Number(e.target.value) })} />
+          <IconButton variant="row" icon="chevron-left" label={`Move stage ${i + 1} up`} disabled={i === 0} onClick={() => swap(i, i - 1)} />
+          <IconButton variant="row" icon="chevron-right" label={`Move stage ${i + 1} down`} disabled={i === value.length - 1} onClick={() => swap(i, i + 1)} />
+          <IconButton variant="row-danger" icon="trash" label={`Remove stage ${i + 1}`} disabled={value.length <= 1} onClick={() => onChange(value.filter((_, n) => n !== i))} />
+        </div>
+      ))}
+      <IconButton showText variant="secondary" icon="plus" label="Add stage" disabled={value.length >= 20} onClick={() => onChange([...value, { name: '', probability: 0 }])} />
     </div>
   )
 }
