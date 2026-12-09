@@ -173,3 +173,16 @@ describe('CRM modules', () => {
     expect(action.show?.({ id: 1, status: 'new' })).toBe(true)
   })
 })
+
+describe('Tasks and email modules', () => {
+  it('registers activities, email templates and a read-only sent-emails list', () => {
+    for (const key of ['activities', 'email_templates', 'email_logs']) expect(byKey(key)).toBeDefined()
+    expect(byKey('email_logs').canCreate).toBe(false)
+    expect(byKey('email_logs').canDelete).toBe(false)
+  })
+
+  it('records show a timeline, and only contacts and leads can be emailed', () => {
+    expect(['leads', 'deals', 'companies', 'contacts'].map((k) => byKey(k).timeline)).toEqual(['lead', 'deal', 'company', 'contact'])
+    expect(modules.filter((m) => m.email).map((m) => m.key)).toEqual(['leads', 'contacts'])
+  })
+})

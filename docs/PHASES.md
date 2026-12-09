@@ -8,6 +8,6 @@ Tick a phase only when it is finished and committed.
 | [x] | CR0 | Fork and rename | `feature/phase-cr0-fork-and-rename` |
 | [x] | CR1 | CRM data and API | `feature/phase-cr1-crm-api` |
 | [x] | CR2 | Pipeline and records | `feature/phase-cr2-pipeline-records` |
-| [ ] | CR3 | Tasks and email | `feature/phase-cr3-tasks-email` |
+| [x] | CR3 | Tasks and email | `feature/phase-cr3-tasks-email` |
 | [ ] | CR4 | Reports and import | `feature/phase-cr4-reports-import` |
 | [ ] | CR5 | Hardening and demo data | `feature/phase-cr5-hardening-demo` |

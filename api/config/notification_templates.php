@@ -20,4 +20,11 @@ return [
         'email' => true,
     ],
 
+    'activity.task_due' => [
+        'subject' => 'Task due: {subject}',
+        'body' => 'Hello {name}, your task "{subject}" is due {due}.',
+        'in_app' => true,
+        'email' => true,
+    ],
+
 ];
