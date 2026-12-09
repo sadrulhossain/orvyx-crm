@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\Api\V1\ActivityController;
 use App\Http\Controllers\Api\V1\AttachmentController;
 use App\Http\Controllers\Api\V1\AuditLogController;
 use App\Http\Controllers\Api\V1\CompanyController;
 use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\DealController;
+use App\Http\Controllers\Api\V1\EmailLogController;
+use App\Http\Controllers\Api\V1\EmailTemplateController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\LeadController;
 use App\Http\Controllers\Api\V1\LeadConversionController;
@@ -91,6 +94,10 @@ Route::prefix('v1')->group(function (): void {
         Route::apiResource('pipelines', PipelineController::class);
         Route::apiResource('deals', DealController::class);
         Route::apiResource('tags', TagController::class);
+        Route::apiResource('activities', ActivityController::class);
+        Route::get('email-templates/fields', [EmailTemplateController::class, 'fields']);
+        Route::apiResource('email-templates', EmailTemplateController::class);
+        Route::apiResource('email-logs', EmailLogController::class)->only(['index', 'show', 'store']);
         // <make:module routes> new modules register their routes above this line
     });
 });

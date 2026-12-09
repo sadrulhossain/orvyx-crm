@@ -13,6 +13,8 @@ import { DataTable, type Column } from './DataTable'
 import { FormField, type FieldOption, type FieldType } from './FormField'
 import { toast } from './Toast'
 import { AttachmentPanel } from './AttachmentPanel'
+import { ActivityTimeline } from './ActivityTimeline'
+import { EmailPanel } from './EmailPanel'
 import { CsvImport } from './CsvImport'
 import { LabelSheet, PrintDialog, type Label } from './Print'
 import { ListToolbar, type ListFilter } from './ListToolbar'
@@ -89,6 +91,10 @@ export interface CrudConfig {
   csv?: { export?: boolean; import?: string[] }
   /** Key in the API's config/attachments.php: the edit form lists and uploads the record's files. */
   attachments?: string
+  /** Activity `related_type` of these rows (lead, deal, contact, company): the edit form shows the record's timeline. */
+  timeline?: string
+  /** Contact or lead rows: the edit form can send an email template and lists the sent ones. */
+  email?: 'contact' | 'lead'
   /** QR labels for the rows on screen. */
   labels?: (row: Row) => Label
 }
@@ -351,6 +357,8 @@ function CrudForm({ config, row, onDone, onCancel }: { config: CrudConfig; row: 
           <p className="text-sm text-ink-muted">Save first, then add an image.</p>
         ))}
       {config.attachments && row && <AttachmentPanel type={config.attachments} id={row.id} canEdit />}
+      {config.timeline && row && <ActivityTimeline type={config.timeline} id={row.id} />}
+      {config.email && row && <EmailPanel type={config.email} id={row.id} />}
       <div className="flex justify-end gap-2 pt-2">
         <IconButton showText variant="secondary" icon="x" label="Cancel" onClick={onCancel} />
         <IconButton showText type="submit" variant="primary" icon="save" label="Save" disabled={save.isPending} />

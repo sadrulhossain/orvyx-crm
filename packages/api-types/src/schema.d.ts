@@ -4,6 +4,47 @@
  */
 
 export interface paths {
+    "/v1/activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List activities
+         * @description Only your own unless you hold `activities.view_all`. The timeline of a record is `related_type` + `related_id`; "my tasks" is `type=task&state=open&owner_id=<you>`.
+         *     `sort` takes `subject`, `due_at` or `created_at`; filters: `type`, `owner_id`, `related_type`, `related_id`, `state` (`open`, `done`, `overdue`).
+         */
+        get: operations["activities.index"];
+        put?: never;
+        /** Create an activity */
+        post: operations["activities.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/activities/{activity}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an activity */
+        get: operations["activities.show"];
+        /** Update an activity. `completed` marks a task done or open again */
+        put: operations["activities.update"];
+        post?: never;
+        /** Delete an activity */
+        delete: operations["activities.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/attachments/{type}/{id}": {
         parameters: {
             query?: never;
@@ -214,6 +255,102 @@ export interface paths {
         post?: never;
         /** Delete a deal */
         delete: operations["deals.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/email-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List sent emails
+         * @description Only your own unless you hold `email_logs.view_all`. `sort` takes `created_at` or `to_email`; filters: `related_type`, `related_id`, `status`.
+         */
+        get: operations["email-logs.index"];
+        put?: never;
+        /**
+         * Send an email
+         * @description Renders the template for a contact or lead, sends it through the configured mailer and records it, also as an email activity on the record.
+         *     A mailer failure is recorded as `failed` (the response is still 201), so nothing is lost.
+         */
+        post: operations["email-logs.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/email-logs/{emailLog}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show a sent email */
+        get: operations["email-logs.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/email-templates/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the merge fields a template may use, such as `{first_name}` */
+        get: operations["emailTemplate.fields"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/email-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List email templates */
+        get: operations["email-templates.index"];
+        put?: never;
+        /** Create an email template */
+        post: operations["email-templates.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/email-templates/{emailTemplate}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show an email template */
+        get: operations["email-templates.show"];
+        /** Update an email template */
+        put: operations["email-templates.update"];
+        post?: never;
+        /** Delete an email template */
+        delete: operations["email-templates.destroy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -948,6 +1085,27 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ActivityResource */
+        ActivityResource: {
+            id: number;
+            type: string;
+            subject: string;
+            body: string | null;
+            related_type: string | null;
+            related_id: number | null;
+            /** Format: date-time */
+            due_at: string | null;
+            /** Format: date-time */
+            completed_at: string | null;
+            completed: boolean;
+            overdue: boolean;
+            owner_id: number | null;
+            owner_name: string | null;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
+        };
         /** AttachmentResource */
         AttachmentResource: {
             id: number;
@@ -974,33 +1132,37 @@ export interface components {
         };
         /** CompanyResource */
         CompanyResource: {
-            id: string;
+            id: number;
             name: string;
-            industry: string;
-            website: string;
-            email: string;
-            phone: string;
-            address: string;
-            owner_id: string;
-            owner_name: string;
+            industry: string | null;
+            website: string | null;
+            email: string | null;
+            phone: string | null;
+            address: string | null;
+            owner_id: number | null;
+            owner_name: string | null;
             tags: components["schemas"]["TagResource"][];
-            created_at: string;
-            updated_at: string;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
         };
         /** ContactResource */
         ContactResource: {
-            id: string;
+            id: number;
             name: string;
-            email: string;
-            phone: string;
-            job_title: string;
-            company_id: string;
-            company_name: string;
-            owner_id: string;
-            owner_name: string;
+            email: string | null;
+            phone: string | null;
+            job_title: string | null;
+            company_id: number | null;
+            company_name: string | null;
+            owner_id: number | null;
+            owner_name: string | null;
             tags: components["schemas"]["TagResource"][];
-            created_at: string;
-            updated_at: string;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
         };
         /**
          * ConvertLeadRequest
@@ -1016,46 +1178,81 @@ export interface components {
         };
         /** DealResource */
         DealResource: {
-            id: string;
+            id: number;
             title: string;
-            pipeline_id: string;
-            stage_id: string;
+            pipeline_id: number;
+            stage_id: number;
             stage_name: string;
-            company_id: string;
-            company_name: string;
-            contact_id: string;
-            contact_name: string;
+            company_id: number | null;
+            company_name: string | null;
+            contact_id: number | null;
+            contact_name: string | null;
             /** @description In BDT, two decimals. */
             amount: string;
             expected_close_date: string | null;
             status: string;
-            lost_reason: string;
-            closed_at: string;
-            owner_id: string;
-            owner_name: string;
+            lost_reason: string | null;
+            /** Format: date-time */
+            closed_at: string | null;
+            owner_id: number | null;
+            owner_name: string | null;
             tags: components["schemas"]["TagResource"][];
-            created_at: string;
-            updated_at: string;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
+        };
+        /** EmailLogResource */
+        EmailLogResource: {
+            id: number;
+            email_template_id: number | null;
+            related_type: string;
+            related_id: number;
+            to_email: string;
+            subject: string;
+            body: string;
+            status: string;
+            error: string | null;
+            /** Format: date-time */
+            sent_at: string | null;
+            owner_id: number | null;
+            owner_name: string | null;
+            /** Format: date-time */
+            created_at: string | null;
+        };
+        /** EmailTemplateResource */
+        EmailTemplateResource: {
+            id: number;
+            name: string;
+            subject: string;
+            body: string;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
         };
         /** LeadResource */
         LeadResource: {
-            id: string;
+            id: number;
             name: string;
-            email: string;
-            phone: string;
-            company_name: string;
-            source: string;
+            email: string | null;
+            phone: string | null;
+            company_name: string | null;
+            source: string | null;
             status: string;
-            score: string;
-            notes: string;
-            contact_id: string;
-            deal_id: string;
-            converted_at: string;
-            owner_id: string;
-            owner_name: string;
+            score: number;
+            notes: string | null;
+            contact_id: number | null;
+            deal_id: number | null;
+            /** Format: date-time */
+            converted_at: string | null;
+            owner_id: number | null;
+            owner_name: string | null;
             tags: components["schemas"]["TagResource"][];
-            created_at: string;
-            updated_at: string;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
         };
         /** MenuResource */
         MenuResource: {
@@ -1082,12 +1279,14 @@ export interface components {
         };
         /** PipelineResource */
         PipelineResource: {
-            id: string;
+            id: number;
             name: string;
-            is_default: string;
+            is_default: boolean;
             stages: components["schemas"]["StageResource"][];
-            created_at: string;
-            updated_at: string;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
         };
         /** ReorderMenusRequest */
         ReorderMenusRequest: {
@@ -1107,12 +1306,28 @@ export interface components {
         };
         /** StageResource */
         StageResource: {
-            id: string;
+            id: number;
             name: string;
-            probability: string;
-            position: string;
-            created_at: string;
-            updated_at: string;
+            probability: number;
+            position: number;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
+        };
+        /** StoreActivityRequest */
+        StoreActivityRequest: {
+            /** @enum {string} */
+            type: "call" | "email" | "meeting" | "note" | "task";
+            subject: string;
+            body?: string | null;
+            /** @enum {string|null} */
+            related_type?: "lead" | "deal" | "contact" | "company" | null;
+            related_id?: number | null;
+            /** Format: date-time */
+            due_at?: string | null;
+            completed?: boolean;
+            owner_id?: number | null;
         };
         /** StoreCompanyRequest */
         StoreCompanyRequest: {
@@ -1154,6 +1369,22 @@ export interface components {
             lost_reason?: string | null;
             tags?: number[];
         };
+        /**
+         * StoreEmailLogRequest
+         * @description Sending an email: a template and the contact or lead it goes to.
+         */
+        StoreEmailLogRequest: {
+            email_template_id: number;
+            /** @enum {string} */
+            related_type: "contact" | "lead";
+            related_id: number;
+        };
+        /** StoreEmailTemplateRequest */
+        StoreEmailTemplateRequest: {
+            name: string;
+            subject: string;
+            body: string;
+        };
         /** StoreLeadRequest */
         StoreLeadRequest: {
             name: string;
@@ -1176,7 +1407,7 @@ export interface components {
             icon?: string | null;
             active?: boolean;
             /** @enum {string|null} */
-            permission_name?: "dashboard.view" | "users.view" | "users.create" | "users.update" | "users.delete" | "roles.view" | "roles.create" | "roles.update" | "roles.delete" | "menus.view" | "menus.create" | "menus.update" | "menus.delete" | "settings.view" | "settings.update" | "audit.view" | "notification_templates.view" | "notification_templates.update" | "companies.view" | "companies.create" | "companies.update" | "companies.delete" | "contacts.view" | "contacts.create" | "contacts.update" | "contacts.delete" | "leads.view" | "leads.create" | "leads.update" | "leads.delete" | "leads.view_all" | "pipelines.view" | "pipelines.create" | "pipelines.update" | "pipelines.delete" | "deals.view" | "deals.create" | "deals.update" | "deals.delete" | "deals.view_all" | "tags.view" | "tags.create" | "tags.update" | "tags.delete" | null;
+            permission_name?: "dashboard.view" | "users.view" | "users.create" | "users.update" | "users.delete" | "roles.view" | "roles.create" | "roles.update" | "roles.delete" | "menus.view" | "menus.create" | "menus.update" | "menus.delete" | "settings.view" | "settings.update" | "audit.view" | "notification_templates.view" | "notification_templates.update" | "companies.view" | "companies.create" | "companies.update" | "companies.delete" | "contacts.view" | "contacts.create" | "contacts.update" | "contacts.delete" | "leads.view" | "leads.create" | "leads.update" | "leads.delete" | "leads.view_all" | "pipelines.view" | "pipelines.create" | "pipelines.update" | "pipelines.delete" | "deals.view" | "deals.create" | "deals.update" | "deals.delete" | "deals.view_all" | "tags.view" | "tags.create" | "tags.update" | "tags.delete" | "activities.view" | "activities.create" | "activities.update" | "activities.delete" | "activities.view_all" | "email_templates.view" | "email_templates.create" | "email_templates.update" | "email_templates.delete" | "email_logs.view" | "email_logs.create" | "email_logs.view_all" | null;
             path?: string | null;
         };
         /** StorePipelineRequest */
@@ -1218,10 +1449,12 @@ export interface components {
         };
         /** TagResource */
         TagResource: {
-            id: string;
+            id: number;
             name: string;
-            created_at: string;
-            updated_at: string;
+            /** Format: date-time */
+            created_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
         };
         /** UpdateCompanyRequest */
         UpdateCompanyRequest: {
@@ -1246,6 +1479,12 @@ export interface components {
             company_id?: number | null;
             owner_id?: number | null;
             tags?: number[];
+        };
+        /** UpdateEmailTemplateRequest */
+        UpdateEmailTemplateRequest: {
+            name?: string;
+            subject?: string;
+            body?: string;
         };
         /** UpdateNotificationTemplateRequest */
         UpdateNotificationTemplateRequest: {
@@ -1416,6 +1655,140 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    "activities.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `ActivityResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ActivityResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "activities.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreActivityRequest"];
+            };
+        };
+        responses: {
+            /** @description `ActivityResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ActivityResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "activities.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The activity ID */
+                activity: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ActivityResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ActivityResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "activities.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The activity ID */
+                activity: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ActivityResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ActivityResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "activities.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The activity ID */
+                activity: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
     "attachment.index": {
         parameters: {
             query?: never;
@@ -2087,6 +2460,280 @@ export interface operations {
             path: {
                 /** @description The deal ID */
                 deal: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "email-logs.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `EmailLogResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmailLogResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "email-logs.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreEmailLogRequest"];
+            };
+        };
+        responses: {
+            /** @description `EmailLogResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmailLogResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "email-logs.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The email log ID */
+                emailLog: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `EmailLogResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmailLogResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "emailTemplate.fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: [
+                            "name",
+                            "first_name",
+                            "email",
+                            "company",
+                            "sender"
+                        ];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "email-templates.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `EmailTemplateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmailTemplateResource"][];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "email-templates.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreEmailTemplateRequest"];
+            };
+        };
+        responses: {
+            /** @description `EmailTemplateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmailTemplateResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "email-templates.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The email template ID */
+                emailTemplate: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `EmailTemplateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmailTemplateResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "email-templates.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The email template ID */
+                emailTemplate: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateEmailTemplateRequest"];
+            };
+        };
+        responses: {
+            /** @description `EmailTemplateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmailTemplateResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "email-templates.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The email template ID */
+                emailTemplate: number;
             };
             cookie?: never;
         };

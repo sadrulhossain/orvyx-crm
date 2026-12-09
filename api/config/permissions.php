@@ -12,9 +12,9 @@
 */
 
 /* Every CRM permission: what an admin and a sales manager get. */
-$sales = ['leads.view_all', 'deals.view_all'];
+$sales = ['leads.view_all', 'deals.view_all', 'activities.view_all', 'email_logs.view_all', 'email_logs.view', 'email_logs.create'];
 
-foreach (['companies', 'contacts', 'leads', 'deals', 'pipelines', 'tags'] as $module) {
+foreach (['companies', 'contacts', 'leads', 'deals', 'pipelines', 'tags', 'activities', 'email_templates'] as $module) {
     foreach (['view', 'create', 'update', 'delete'] as $action) {
         $sales[] = "{$module}.{$action}";
     }
@@ -93,6 +93,24 @@ return [
             'update' => 'Edit Tags',
             'delete' => 'Delete Tags',
         ],
+        'activities' => [
+            'view' => 'View activities',
+            'create' => 'Log activities and tasks',
+            'update' => 'Edit activities and complete tasks',
+            'delete' => 'Delete activities',
+            'view_all' => 'See and assign every activity, not only own ones',
+        ],
+        'email_templates' => [
+            'view' => 'View email templates',
+            'create' => 'Create email templates',
+            'update' => 'Edit email templates',
+            'delete' => 'Delete email templates',
+        ],
+        'email_logs' => [
+            'view' => 'View sent emails',
+            'create' => 'Send emails to contacts and leads',
+            'view_all' => 'See every sent email, not only own ones',
+        ],
         // <make:module permissions> new modules are added above this line
     ],
 
@@ -111,6 +129,8 @@ return [
             'leads.view', 'leads.create', 'leads.update',
             'deals.view', 'deals.create', 'deals.update',
             'pipelines.view', 'tags.view',
+            'activities.view', 'activities.create', 'activities.update', 'activities.delete',
+            'email_templates.view', 'email_logs.view', 'email_logs.create',
         ],
     ],
 

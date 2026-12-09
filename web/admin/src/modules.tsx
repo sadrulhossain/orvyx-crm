@@ -1,4 +1,5 @@
 import { api } from './api'
+import { ACTIVITY_TYPES, when } from './components/ActivityTimeline'
 import type { CrudConfig, CrudField, Row } from './components/CrudPage'
 
 /** "faqs.view" -> row "faqs", column "view". */
@@ -141,6 +142,8 @@ export const modules: CrudConfig[] = [
   {
     key: 'leads',
     path: '/leads',
+    timeline: 'lead',
+    email: 'lead',
     title: 'Leads',
     noun: 'Lead',
     endpoint: '/v1/leads',
@@ -184,6 +187,7 @@ export const modules: CrudConfig[] = [
   {
     key: 'deals',
     path: '/deals',
+    timeline: 'deal',
     title: 'Deals',
     noun: 'Deal',
     endpoint: '/v1/deals',
@@ -226,6 +230,7 @@ export const modules: CrudConfig[] = [
   {
     key: 'companies',
     path: '/companies',
+    timeline: 'company',
     title: 'Companies',
     noun: 'Company',
     endpoint: '/v1/companies',
@@ -246,6 +251,8 @@ export const modules: CrudConfig[] = [
   {
     key: 'contacts',
     path: '/contacts',
+    timeline: 'contact',
+    email: 'contact',
     title: 'Contacts',
     noun: 'Contact',
     endpoint: '/v1/contacts',
@@ -289,6 +296,72 @@ export const modules: CrudConfig[] = [
     rowLabel: (r) => String(r.name),
     columns: [{ key: 'name', header: 'Name' }],
     fields: [{ name: 'name', label: 'Name', required: true }],
+  },
+  {
+    key: 'activities',
+    path: '/activities',
+    title: 'Activities',
+    noun: 'Activity',
+    endpoint: '/v1/activities',
+    search: true,
+    filters: [
+      { name: 'type', label: 'Type', options: ACTIVITY_TYPES },
+      { name: 'state', label: 'State', options: asOptions(['open', 'done', 'overdue']) },
+    ],
+    rowLabel: (r) => String(r.subject),
+    columns: [
+      { key: 'type', header: 'Type' },
+      { key: 'subject', header: 'Subject', sortable: true },
+      { key: 'related_type', header: 'Record', render: (r) => (r.related_type ? `${String(r.related_type)} #${String(r.related_id)}` : '') },
+      { key: 'due_at', header: 'Due', sortable: true, render: (r) => when(r.due_at as string | null) },
+      { key: 'completed', header: 'State', render: (r) => (r.completed ? 'done' : r.overdue ? 'overdue' : 'open') },
+      ownerColumn,
+    ],
+    fields: [
+      { name: 'type', label: 'Type', type: 'select', required: true, initial: 'note', options: ACTIVITY_TYPES },
+      { name: 'subject', label: 'Subject', required: true },
+      { name: 'body', label: 'Details', type: 'textarea' },
+      { name: 'related_type', label: 'Record type', type: 'select', hint: 'Optional: attach it to a lead, deal, contact or company.', options: asOptions(['lead', 'deal', 'contact', 'company']) },
+      { name: 'related_id', label: 'Record ID', type: 'number' },
+      { name: 'due_at', label: 'Due', type: 'datetime' },
+      { name: 'completed', label: 'Done', type: 'checkbox' },
+      ownerField,
+    ],
+  },
+  {
+    key: 'email_templates',
+    path: '/email-templates',
+    title: 'Email templates',
+    noun: 'Template',
+    endpoint: '/v1/email-templates',
+    rowLabel: (r) => String(r.name),
+    columns: [{ key: 'name', header: 'Name' }, { key: 'subject', header: 'Subject' }],
+    fields: [
+      { name: 'name', label: 'Name', required: true },
+      { name: 'subject', label: 'Subject', required: true, hint: 'Merge fields: {name}, {first_name}, {email}, {company}, {sender}.' },
+      { name: 'body', label: 'Message', type: 'textarea', required: true, hint: 'Plain text. The same merge fields work here.' },
+    ],
+  },
+  {
+    // Read-only: sending happens from a contact or lead.
+    key: 'email_logs',
+    path: '/email-logs',
+    title: 'Sent emails',
+    noun: 'Email',
+    endpoint: '/v1/email-logs',
+    search: true,
+    filters: [{ name: 'status', label: 'Status', options: asOptions(['sent', 'failed']) }],
+    canCreate: false,
+    canDelete: false,
+    columns: [
+      { key: 'subject', header: 'Subject' },
+      { key: 'to_email', header: 'To', sortable: true },
+      { key: 'related_type', header: 'Record', render: (r) => `${String(r.related_type)} #${String(r.related_id)}` },
+      { key: 'status', header: 'Status' },
+      { key: 'sent_at', header: 'Sent', render: (r) => when(r.sent_at as string | null) },
+      ownerColumn,
+    ],
+    fields: [],
   },
   {
     // Which notifications exist is decided by the code; wording and channels are edited here.
