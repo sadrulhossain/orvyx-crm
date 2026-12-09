@@ -38,3 +38,8 @@ The admin is English only. Everything runs through `docker compose` and `sh scri
 ## 011 - Names, images and ports
 Compose project `orvyx-crm`; built images `orvyx-crm-api:local` (dev), `orvyx-crm-api:prod` and `orvyx-crm-web:prod`. Host ports use the 32xxx block so
 other local stacks can run at the same time.
+
+## 012 - CRM visibility and roles
+Companies, contacts, pipelines and tags are shared by every user who holds the permission. Leads and deals are limited to the records a user owns unless they hold `leads.view_all` / `deals.view_all`
+(`RestrictedToOwner`: the `visibleTo` scope for lists, `isVisibleTo` in the policy; the owner field is limited the same way). Seeded roles: `admin` and `sales_manager` (everything, including `view_all`), `sales_rep` (no delete, no pipeline or tag changes, own leads and deals).
+Stages belong to their pipeline and are saved through the pipeline endpoints (`pipelines.*`). A lead converts once into a deal (`POST leads/{lead}/convert`), reusing a company by name and a contact by email.

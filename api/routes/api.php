@@ -2,8 +2,13 @@
 
 use App\Http\Controllers\Api\V1\AttachmentController;
 use App\Http\Controllers\Api\V1\AuditLogController;
+use App\Http\Controllers\Api\V1\CompanyController;
+use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\DashboardController;
+use App\Http\Controllers\Api\V1\DealController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\LeadController;
+use App\Http\Controllers\Api\V1\LeadConversionController;
 use App\Http\Controllers\Api\V1\LocalesController;
 use App\Http\Controllers\Api\V1\LogoutController;
 use App\Http\Controllers\Api\V1\MeController;
@@ -12,11 +17,14 @@ use App\Http\Controllers\Api\V1\MeNotificationController;
 use App\Http\Controllers\Api\V1\MenuController;
 use App\Http\Controllers\Api\V1\MeSessionController;
 use App\Http\Controllers\Api\V1\NotificationTemplateController;
+use App\Http\Controllers\Api\V1\OwnerController;
 use App\Http\Controllers\Api\V1\PermissionController;
+use App\Http\Controllers\Api\V1\PipelineController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\SettingController;
 use App\Http\Controllers\Api\V1\SettingImageController;
+use App\Http\Controllers\Api\V1\TagController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\UserCsvController;
 use App\Http\Controllers\Api\V1\UserSessionController;
@@ -74,6 +82,15 @@ Route::prefix('v1')->group(function (): void {
         Route::get('notification-templates', [NotificationTemplateController::class, 'index']);
         Route::patch('notification-templates/{notificationTemplate}', [NotificationTemplateController::class, 'update']);
 
+        // CRM
+        Route::get('owners', OwnerController::class)->middleware('can:contacts.view');
+        Route::post('leads/{lead}/convert', LeadConversionController::class);
+        Route::apiResource('companies', CompanyController::class);
+        Route::apiResource('contacts', ContactController::class);
+        Route::apiResource('leads', LeadController::class);
+        Route::apiResource('pipelines', PipelineController::class);
+        Route::apiResource('deals', DealController::class);
+        Route::apiResource('tags', TagController::class);
         // <make:module routes> new modules register their routes above this line
     });
 });

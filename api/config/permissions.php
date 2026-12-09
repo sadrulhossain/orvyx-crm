@@ -11,6 +11,15 @@
 |
 */
 
+/* Every CRM permission: what an admin and a sales manager get. */
+$sales = ['leads.view_all', 'deals.view_all'];
+
+foreach (['companies', 'contacts', 'leads', 'deals', 'pipelines', 'tags'] as $module) {
+    foreach (['view', 'create', 'update', 'delete'] as $action) {
+        $sales[] = "{$module}.{$action}";
+    }
+}
+
 return [
 
     'modules' => [
@@ -46,6 +55,44 @@ return [
             'view' => 'View notification templates',
             'update' => 'Edit notification templates',
         ],
+        'companies' => [
+            'view' => 'View Companies',
+            'create' => 'Create Companies',
+            'update' => 'Edit Companies',
+            'delete' => 'Delete Companies',
+        ],
+        'contacts' => [
+            'view' => 'View Contacts',
+            'create' => 'Create Contacts',
+            'update' => 'Edit Contacts',
+            'delete' => 'Delete Contacts',
+        ],
+        'leads' => [
+            'view' => 'View Leads',
+            'create' => 'Create Leads',
+            'update' => 'Edit Leads',
+            'delete' => 'Delete Leads',
+            'view_all' => 'See and assign every lead, not only own ones',
+        ],
+        'pipelines' => [
+            'view' => 'View Pipelines',
+            'create' => 'Create Pipelines',
+            'update' => 'Edit Pipelines',
+            'delete' => 'Delete Pipelines',
+        ],
+        'deals' => [
+            'view' => 'View Deals',
+            'create' => 'Create Deals',
+            'update' => 'Edit Deals',
+            'delete' => 'Delete Deals',
+            'view_all' => 'See and assign every deal, not only own ones',
+        ],
+        'tags' => [
+            'view' => 'View Tags',
+            'create' => 'Create Tags',
+            'update' => 'Edit Tags',
+            'delete' => 'Delete Tags',
+        ],
         // <make:module permissions> new modules are added above this line
     ],
 
@@ -55,10 +102,19 @@ return [
     | a role is given those permissions.
     */
     'grants' => [
-        'admin' => ['dashboard.view', 'settings.view', 'settings.update'],
+        'admin' => ['dashboard.view', 'settings.view', 'settings.update', ...$sales],
+        'sales_manager' => ['dashboard.view', ...$sales],
+        'sales_rep' => [
+            'dashboard.view',
+            'companies.view', 'companies.create', 'companies.update',
+            'contacts.view', 'contacts.create', 'contacts.update',
+            'leads.view', 'leads.create', 'leads.update',
+            'deals.view', 'deals.create', 'deals.update',
+            'pipelines.view', 'tags.view',
+        ],
     ],
 
     /* Seeded roles that cannot be renamed or deleted (the superadmin role is always protected). */
-    'system_roles' => ['admin'],
+    'system_roles' => ['admin', 'sales_manager', 'sales_rep'],
 
 ];
