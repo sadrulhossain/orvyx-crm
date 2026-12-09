@@ -16,6 +16,12 @@ class DatabaseSeeder extends Seeder
             AccessModuleSeeder::class,
             AuditModuleSeeder::class,
             NotificationsModuleSeeder::class,
+            CompanyModuleSeeder::class,
+            ContactModuleSeeder::class,
+            LeadModuleSeeder::class,
+            PipelineModuleSeeder::class,
+            DealModuleSeeder::class,
+            TagModuleSeeder::class,
             // <make:module seeders> new module seeders are added above this line
             SuperadminSeeder::class,
             OauthClientSeeder::class,

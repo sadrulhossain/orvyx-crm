@@ -6,7 +6,7 @@ Tick a phase only when it is finished and committed.
 | Done | # | Phase | Branch |
 |------|---|-------|--------|
 | [x] | CR0 | Fork and rename | `feature/phase-cr0-fork-and-rename` |
-| [ ] | CR1 | CRM data and API | `feature/phase-cr1-crm-api` |
+| [x] | CR1 | CRM data and API | `feature/phase-cr1-crm-api` |
 | [ ] | CR2 | Pipeline and records | `feature/phase-cr2-pipeline-records` |
 | [ ] | CR3 | Tasks and email | `feature/phase-cr3-tasks-email` |
 | [ ] | CR4 | Reports and import | `feature/phase-cr4-reports-import` |

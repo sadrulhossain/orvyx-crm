@@ -102,3 +102,8 @@ singleton reference: Settings. Paths below are relative to `api/app` unless note
 - **Printing**: the browser prints; "Save as PDF" is its own option, so there is no PDF library. Mount `<Printable>` and call `window.print()`, or use `<PrintDialog>` for a preview.
   `<PrintDocument title fields columns rows signatures />` is a one-off document with the letterhead from Settings; `<LabelSheet labels={[{ code, title, lines }]} />` is a QR label sheet.
   Admin: `labels: (row) => ({ code, title, lines })` on a module config adds "Print labels" for the rows on screen.
+
+## CRM records
+- Modules come from `make:module`, then the fields are added. Lists are `<Model>List` classes (`CompanyList` ... `DealList`); requests share rules (`CrmRules`), an `Update*Request` extends its `Store*Request` and prefixes `sometimes`.
+- Tags: `use HasTags`, accept `tags: [ids]`, `$model->syncTags($ids)` (audited). Owner: `HasOwner`; `RestrictedToOwner` for records a rep sees only when they own them (leads, deals): `->visibleTo($user)` in lists.
+- Pipelines and stages are saved only through `PipelineWriter::save()`.
