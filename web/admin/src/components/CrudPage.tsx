@@ -43,11 +43,13 @@ export interface CrudField {
   hint?: string
   options?: FieldOption[]
   /** Options fetched from the API instead (roles for a user, permissions for a role); `map` turns one item of `data` into an option. */
-  optionsFrom?: { endpoint: string; map: (item: never) => FieldOption; /** Keeps only some of the fetched items. */ filter?: (item: never) => boolean }
+  optionsFrom?: { endpoint: string; map: (item: never) => FieldOption; /** Keeps only some of the fetched items. */ filter?: (item: never) => boolean; /** Turns one fetched item into several (a pipeline into its stages). */ flatten?: (item: never) => never[] }
   /** Field is shown (and sent) only when this returns true; `row` is null on create. */
   when?: (values: Record<string, unknown>, row: Row | null) => boolean
   /** Starting value on create. */
   initial?: unknown
+  /** Form value for an existing row when the API returns another shape (tags: objects -> ids). */
+  fromRow?: (row: Row) => unknown
 }
 
 /**
@@ -292,7 +294,11 @@ export function CrudPage({ config }: { config: CrudConfig }) {
 
 function CrudForm({ config, row, onDone, onCancel }: { config: CrudConfig; row: Row | null; onDone: () => void; onCancel: () => void }) {
   const queryClient = useQueryClient()
-  const [values, setValues] = useState<Record<string, unknown>>(() => ({ ...blank(config.fields), ...(row ?? {}) }))
+  const [values, setValues] = useState<Record<string, unknown>>(() => ({
+    ...blank(config.fields),
+    ...(row ?? {}),
+    ...(row ? Object.fromEntries(config.fields.filter((f) => f.fromRow).map((f) => [f.name, f.fromRow!(row)])) : {}),
+  }))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const set = (name: string, value: unknown) => setValues((v) => ({ ...v, [name]: value }))
   const visible = config.fields.filter((f) => !f.when || f.when(values, row))
@@ -360,7 +366,7 @@ function OptionsField({ field, value, error, onChange }: { field: CrudField; val
     queryKey: ['options', remote?.endpoint],
     enabled: remote !== undefined,
     staleTime: 60_000,
-    queryFn: async () => ((await api.request('GET', remote!.endpoint)) as { data: never[] }).data.filter(remote!.filter ?? (() => true)).map(remote!.map),
+    queryFn: async () => ((await api.request('GET', remote!.endpoint)) as { data: never[] }).data.flatMap(remote!.flatten ?? ((item) => [item])).filter(remote!.filter ?? (() => true)).map(remote!.map),
   })
 
   return (
