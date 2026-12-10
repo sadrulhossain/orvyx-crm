@@ -215,7 +215,7 @@ export function AppShell() {
         className={`fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-sidebar-line bg-cover bg-center transition-all lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           drawer ? 'translate-x-0' : '-translate-x-full'
         } ${slim ? 'w-[4.5rem]' : 'w-72'}`}
-        style={{ backgroundImage: 'url(/images/sidebar-bg-img.jpg)' }}
+        style={{ backgroundImage: 'url(/images/sidebar-bg.svg)' }}
       >
         <div className="flex h-full flex-col bg-sidebar-glass p-3 backdrop-blur-md">
           <div className={`flex h-12 items-center gap-3 px-2 ${slim ? 'justify-center' : ''}`}>
