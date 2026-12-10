@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sign in</title>
+    @if (config('demo.enabled'))<meta name="robots" content="noindex, nofollow">@endif
     <style>
         :root { color-scheme: light dark; --primary: #0f766e; --primary-hover: #115e59; --canvas: #f4f8f7; --card: #fff; --ink: #0f1f1d; --muted: #4a5f5b; --line: #7a908c; --danger: #b91c1c; }
         @media (prefers-color-scheme: dark) { :root { --primary-hover: #14877c; --canvas: #0a1514; --card: #10201e; --ink: #e6f2f0; --muted: #9db5b1; --line: #5f7f7a; --danger: #f87171; } }
@@ -21,6 +22,10 @@
         button { width: 100%; margin-top: .25rem; padding: .6rem; border: 0; border-radius: .625rem; background: var(--primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / .15); }
         button:hover { background: var(--primary-hover); }
         .error { margin: 0 0 .75rem; color: var(--danger); }
+        .demo { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+        .demo p { margin: 0 0 .5rem; color: var(--muted); }
+        .demo button { margin: 0 0 .4rem; background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; text-align: left; font-weight: 400; }
+        .demo button:hover { background: rgb(15 118 110 / .12); }
     </style>
 </head>
 <body>
@@ -34,6 +39,17 @@
         <label><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
         <button type="submit">Sign in</button>
     </form>
+    @if (config('demo.enabled'))
+        <div class="demo">
+            <p><strong>Sample data.</strong> This is a demo site with invented people and companies. Pick a login:</p>
+            @foreach (config('demo.logins') as $login)
+                <button type="button" class="demo-login" data-email="{{ $login['email'] }}" data-password="{{ config('demo.password') }}">{{ $login['role'] }}: {{ $login['email'] }}</button>
+            @endforeach
+        </div>
+    @endif
 </main>
+@if (config('demo.enabled'))
+<script>document.querySelectorAll('.demo-login').forEach(function (b) { b.addEventListener('click', function () { document.querySelector('[name=email]').value = b.dataset.email; document.querySelector('[name=password]').value = b.dataset.password; }); });</script>
+@endif
 </body>
 </html>

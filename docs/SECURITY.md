@@ -30,3 +30,20 @@ A full review of the CRM endpoints is phase CR5.
 | 11 | Secrets | `.env` is untracked; no keys or tokens in tracked files; no credential defaults in `config/`; `change-me` placeholders in `.env.example` | Medium (if committed) | fixed: `scripts/check-secrets.sh` fails on tracked env files, private keys and token patterns, literal credential defaults, non-placeholder secrets in staged example files, and `change-me` when `APP_ENV=production` | `check-secrets.sh` |
 | 12 | PHP hardening | The PHP2Shell RCE fixes ship in 8.5.12 (already the pin). Workarounds `session.upload_progress.enabled=0` and `fatal_error_backtraces=0` applied as defence in depth | - | fixed | `docker/php/security.ini` |
 | 16 | Tokens | Access token 1 h, refresh 30 d, password grant refused, PKCE required, memory-only tokens in the SPA, logout revokes both | - | verified (existing tests) | `OauthPkceTest` |
+
+## CRM endpoints (phase CR5)
+
+Reviewed: every route in `routes/api.php` and `routes/web.php`, the form requests, policies and the CSV, merge and report code. `security:routes` and the 401/403 route audit tests cover every signed-in route.
+
+| # | Area | Finding | Severity | Status | Where |
+|---|------|---------|----------|--------|-------|
+| 1 | Ownership | Leads, deals, activities and sent emails are limited to the owner without `<module>.view_all`: list, show, update, delete, activity and email targets, lead conversion, exports and every report | High if present | verified: `RestrictedToOwner` scope and policies; tests per module | `Concerns/RestrictedToOwner`, `Support/Reports` |
+| 2 | Ownership | Companies and contacts are a shared address book: any user with `contacts.view` / `companies.view` sees all of them (they have no owner restriction by design) | Info | accepted, a decision for the owner of the product: add `view_all` to those two modules to restrict reps to their own | DECISIONS.md |
+| 3 | Mass actions | Import, export and merge could be called in a loop to copy or damage data | Medium | fixed: `throttle:heavy` (10/min per account); merge needs `update` and `delete`; import needs `create`; an import is visible only to the user who began it | `AppServiceProvider`, `routes/api.php` |
+| 4 | Uploads | A CSV import accepted any file named `.csv` | Medium | fixed: the content must be text (`mimetypes`), 2 MB maximum, UTF-8 only, 2,000 rows, all or nothing; the file is deleted after processing; stored outside the public disk | `CrmCsvController`, `Jobs/ProcessImport` |
+| 5 | CSV injection | Exported cells starting with `=`, `+`, `-`, `@` run as formulas in a spreadsheet | Medium | verified: prefixed with an apostrophe | `Support/Csv` |
+| 6 | Public form | A public form invites spam and lead flooding | Medium | added with protection: CSRF token, hidden honeypot, 3-second time check, 5 posts an hour per address, strict validation; a bot sees the thank-you page and nothing is stored | `Web/ContactFormController` |
+| 7 | Mass assignment | Models list `#[Fillable]` fields; requests use `validated()` | Low | verified | models, requests |
+| 8 | Secrets | Nothing secret in the repository; demo password is read from `DEMO_PASSWORD`, never committed | High if present | verified: `scripts/check-secrets.sh` | `config/demo.php` |
+| 9 | Demo site | A demo shows its logins on the sign-in page | Info | accepted and contained: only with `DEMO_MODE=true`; the demo users are ordinary roles with invented data; `noindex` on every response; reset with `scripts/demo-reset.sh` (refused on production unless `DEMO_MODE` is on) | `config/demo.php` |
+| 10 | Performance | List endpoints could fan out queries per row | Low | verified: a test counts queries with 2 and 12 rows on every list endpoint; indexes added for search (trigram), duplicates (lower email, phone) and reports | `ListQueriesTest`, migration `add_crm_indexes` |

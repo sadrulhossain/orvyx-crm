@@ -62,7 +62,7 @@ class CrmCsvController extends Controller
     public function import(Request $request, string $type): JsonResponse
     {
         Gate::authorize('create', self::MODELS[$type]);
-        $file = $request->validate(['file' => ['required', 'file', 'extensions:csv', 'max:2048']])['file'];
+        $file = $request->validate(['file' => ['required', 'file', 'extensions:csv', 'mimetypes:text/csv,text/plain,application/csv,application/vnd.ms-excel', 'max:2048']])['file'];
 
         /** @var User $user */
         $user = $request->user();

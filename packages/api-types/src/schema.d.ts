@@ -207,7 +207,7 @@ export interface paths {
             cookie?: never;
         };
         /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
-        get: operations["v1.crmCsv.export_50"];
+        get: operations["v1.crmCsv.export_51"];
         put?: never;
         post?: never;
         delete?: never;
@@ -232,7 +232,7 @@ export interface paths {
          *     Columns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;
          *     deals `title, amount, stage, status, expected_close_date, company, contact_email`.
          */
-        post: operations["v1.crmCsv.import_51"];
+        post: operations["v1.crmCsv.import_52"];
         delete?: never;
         options?: never;
         head?: never;
@@ -247,7 +247,7 @@ export interface paths {
             cookie?: never;
         };
         /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
-        get: operations["v1.crmCsv.export_52"];
+        get: operations["v1.crmCsv.export_53"];
         put?: never;
         post?: never;
         delete?: never;
@@ -272,7 +272,7 @@ export interface paths {
          *     Columns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;
          *     deals `title, amount, stage, status, expected_close_date, company, contact_email`.
          */
-        post: operations["v1.crmCsv.import_53"];
+        post: operations["v1.crmCsv.import_54"];
         delete?: never;
         options?: never;
         head?: never;
@@ -287,7 +287,7 @@ export interface paths {
             cookie?: never;
         };
         /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
-        get: operations["v1.crmCsv.export_54"];
+        get: operations["v1.crmCsv.export_55"];
         put?: never;
         post?: never;
         delete?: never;
@@ -312,7 +312,7 @@ export interface paths {
          *     Columns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;
          *     deals `title, amount, stage, status, expected_close_date, company, contact_email`.
          */
-        post: operations["v1.crmCsv.import_55"];
+        post: operations["v1.crmCsv.import_56"];
         delete?: never;
         options?: never;
         head?: never;
@@ -397,6 +397,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/meta/demo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether this is the demo site (the admin shows a "Sample data" notice when it is) */
+        get: operations["v1.demo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/contacts/duplicates": {
         parameters: {
             query?: never;
@@ -405,7 +422,7 @@ export interface paths {
             cookie?: never;
         };
         /** Duplicate groups: records that share an email or a phone number. Each group lists the full records to compare */
-        get: operations["v1.duplicate.index_56"];
+        get: operations["v1.duplicate.index_57"];
         put?: never;
         post?: never;
         delete?: never;
@@ -429,7 +446,7 @@ export interface paths {
          *     `values` sets the kept record's fields (pick each from any record); fields left out stay as they are, empty ones
          *     are filled from the merged records.
          */
-        post: operations["v1.duplicate.merge_57"];
+        post: operations["v1.duplicate.merge_58"];
         delete?: never;
         options?: never;
         head?: never;
@@ -444,7 +461,7 @@ export interface paths {
             cookie?: never;
         };
         /** Duplicate groups: records that share an email or a phone number. Each group lists the full records to compare */
-        get: operations["v1.duplicate.index_58"];
+        get: operations["v1.duplicate.index_59"];
         put?: never;
         post?: never;
         delete?: never;
@@ -468,7 +485,7 @@ export interface paths {
          *     `values` sets the kept record's fields (pick each from any record); fields left out stay as they are, empty ones
          *     are filled from the merged records.
          */
-        post: operations["v1.duplicate.merge_59"];
+        post: operations["v1.duplicate.merge_60"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2650,7 +2667,7 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
-    "v1.crmCsv.export_50": {
+    "v1.crmCsv.export_51": {
         parameters: {
             query?: never;
             header?: never;
@@ -2672,7 +2689,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.crmCsv.import_51": {
+    "v1.crmCsv.import_52": {
         parameters: {
             query?: never;
             header?: never;
@@ -2718,7 +2735,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.crmCsv.export_52": {
+    "v1.crmCsv.export_53": {
         parameters: {
             query?: never;
             header?: never;
@@ -2740,7 +2757,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.crmCsv.import_53": {
+    "v1.crmCsv.import_54": {
         parameters: {
             query?: never;
             header?: never;
@@ -2786,7 +2803,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.crmCsv.export_54": {
+    "v1.crmCsv.export_55": {
         parameters: {
             query?: never;
             header?: never;
@@ -2808,7 +2825,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.crmCsv.import_55": {
+    "v1.crmCsv.import_56": {
         parameters: {
             query?: never;
             header?: never;
@@ -3053,7 +3070,30 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
-    "v1.duplicate.index_56": {
+    "v1.demo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            enabled: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.duplicate.index_57": {
         parameters: {
             query?: never;
             header?: never;
@@ -3076,7 +3116,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.duplicate.merge_57": {
+    "v1.duplicate.merge_58": {
         parameters: {
             query?: never;
             header?: never;
@@ -3122,7 +3162,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.duplicate.index_58": {
+    "v1.duplicate.index_59": {
         parameters: {
             query?: never;
             header?: never;
@@ -3145,7 +3185,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.duplicate.merge_59": {
+    "v1.duplicate.merge_60": {
         parameters: {
             query?: never;
             header?: never;

@@ -19,6 +19,8 @@ $overrides = [
     'SESSION_DRIVER' => 'array',
     'QUEUE_CONNECTION' => 'sync',
     'LOG_CHANNEL' => 'null',
+    'DEMO_MODE' => 'false', // a dev .env may switch the demo site on
+    'DEMO_PASSWORD' => '',
     'LOCALE_SUPPORTED' => 'en', // tests assume one locale unless they set config themselves; the dev .env may enable a second
 ];
 

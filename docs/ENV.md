@@ -27,7 +27,7 @@ each service lists its own `environment:` (no `env_file`). Commit only `*.exampl
 
 `php*` = php, php-queue, php-scheduler.
 
-Read from `api/.env` (not compose; see `api/.env.example`, `config/access.php`): `SUPERADMIN_NAME`, `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` (seeder skips if empty), `OAUTH_ADMIN_CLIENT_ID` (fixed UUID), `OAUTH_ADMIN_REDIRECT_URI`. Fixed in compose for php*: `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` = database, `LOG_CHANNEL` = stderr, `DB_CONNECTION` = mariadb.
+Read from `api/.env` (not compose; see `api/.env.example`, `config/access.php`): `SUPERADMIN_NAME`, `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` (seeder skips if empty), `OAUTH_ADMIN_CLIENT_ID` (fixed UUID), `OAUTH_ADMIN_REDIRECT_URI`, `DEMO_MODE`, `DEMO_PASSWORD` (demo site only, see `config/demo.php`). Fixed in compose for php*: `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` = database, `LOG_CHANNEL` = stderr, `DB_CONNECTION` = mariadb.
 
 ## Production (docker-compose.prod.yml, `.env.prod`)
 
@@ -43,6 +43,7 @@ Template: `.env.prod.example`.
 | POSTGRES_DB / POSTGRES_USER / POSTGRES_PASSWORD | postgres, php* | passwords required; the database is not published |
 | UPLOADS_CONTAINER_PATH / UPLOADS_MAX_MB | php*, nginx | uploads volume mount path (same in all three) and size limit |
 | SUPERADMIN_NAME / SUPERADMIN_EMAIL / SUPERADMIN_PASSWORD | php* | read by the seeder; email and password required |
+| DEMO_MODE / DEMO_PASSWORD | php* | demo site only (default off): demo logins on the sign-in page, "Sample data" notice, noindex; `DEMO_PASSWORD` (12+ characters) is the demo users' shared password, read by `sh scripts/demo.sh` |
 | OAUTH_ADMIN_CLIENT_ID | php*, nginx build | public PKCE client id, baked into the admin build; the redirect URI is derived (`https://admin.<domain>/auth/callback`) |
 | MAIL_MAILER / MAIL_HOST / MAIL_PORT / MAIL_SCHEME / MAIL_USERNAME / MAIL_PASSWORD / MAIL_FROM_ADDRESS | php* | outgoing mail (`MAIL_MAILER=log` writes to the log instead of sending) |
 | LOG_LEVEL | php* | default `warning`; logs go to the container's stderr (rotated, 3 x 10 MB) |

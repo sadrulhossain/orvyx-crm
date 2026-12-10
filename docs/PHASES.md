@@ -10,4 +10,4 @@ Tick a phase only when it is finished and committed.
 | [x] | CR2 | Pipeline and records | `feature/phase-cr2-pipeline-records` |
 | [x] | CR3 | Tasks and email | `feature/phase-cr3-tasks-email` |
 | [x] | CR4 | Reports and import | `feature/phase-cr4-reports-import` |
-| [ ] | CR5 | Hardening and demo data | `feature/phase-cr5-hardening-demo` |
+| [x] | CR5 | Hardening and demo data | `feature/phase-cr5-hardening-demo` |

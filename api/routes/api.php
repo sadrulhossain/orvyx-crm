@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\CrmCsvController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\DealController;
+use App\Http\Controllers\Api\V1\DemoController;
 use App\Http\Controllers\Api\V1\DuplicateController;
 use App\Http\Controllers\Api\V1\EmailLogController;
 use App\Http\Controllers\Api\V1\EmailTemplateController;
@@ -43,6 +44,7 @@ Route::prefix('v1')->group(function (): void {
     Route::middleware('throttle:public')->group(function (): void {
         Route::get('meta/locales', LocalesController::class);
         Route::get('public/settings', [SettingController::class, 'publicShow']);
+        Route::get('meta/demo', DemoController::class);
     });
 
     // Authenticated routes. Module routes add ->middleware('can:<permission>').
@@ -92,12 +94,12 @@ Route::prefix('v1')->group(function (): void {
         Route::get('owners', OwnerController::class)->middleware('can:contacts.view');
         Route::post('leads/{lead}/convert', LeadConversionController::class);
         foreach (['contacts', 'companies', 'deals'] as $type) {
-            Route::get("{$type}/export", [CrmCsvController::class, 'export'])->defaults('type', $type);
-            Route::post("{$type}/import", [CrmCsvController::class, 'import'])->defaults('type', $type);
+            Route::get("{$type}/export", [CrmCsvController::class, 'export'])->defaults('type', $type)->middleware('throttle:heavy');
+            Route::post("{$type}/import", [CrmCsvController::class, 'import'])->defaults('type', $type)->middleware('throttle:heavy');
         }
         foreach (['contacts', 'companies'] as $type) {
             Route::get("{$type}/duplicates", [DuplicateController::class, 'index'])->defaults('type', $type);
-            Route::post("{$type}/merge", [DuplicateController::class, 'merge'])->defaults('type', $type);
+            Route::post("{$type}/merge", [DuplicateController::class, 'merge'])->defaults('type', $type)->middleware('throttle:heavy');
         }
         Route::get('imports/{import}', [CrmCsvController::class, 'show']);
         Route::prefix('reports')->middleware('can:reports.view')->group(function (): void {
