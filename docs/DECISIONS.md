@@ -24,9 +24,9 @@ Cache, sessions and queue use the database drivers. Tests refresh `<POSTGRES_DB>
 ## 007 - Uploads on a volume
 Disk root `UPLOADS_CONTAINER_PATH`, random server-side names, extension from the detected mime, WebP variants by a queued job. nginx serves `/uploads/` as static files only.
 
-## 008 - phpseclib 4.0.3 overrides Passport's 4.0.1 pin
+## 008 - phpseclib 4.0.4 overrides Passport's 4.0.1 pin
 `laravel/passport` 13.11.0 requires `phpseclib/phpseclib` exactly 4.0.1, which has advisory PKSA-h7cz-q7zq-mdkt. `api/composer.json` requires
-`"phpseclib/phpseclib": "4.0.3 as 4.0.1"`. Drop the alias when Passport allows 4.0.3 or later.
+`"phpseclib/phpseclib": "4.0.4 as 4.0.1"`. Drop the alias when Passport allows 4.0.3 or later.
 
 ## 009 - One pnpm workspace, source-only packages
 `web/*` and `packages/*` share one lock file. Packages export TypeScript and CSS source. `@orvyx-crm/api-types` is generated from
