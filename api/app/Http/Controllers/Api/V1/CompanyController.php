@@ -23,14 +23,14 @@ class CompanyController extends Controller
     /**
      * List Companies
      *
-     * `search` matches name, email and phone; `sort` takes `name` or `created_at`; filters: `owner_id`, `tag_id`.
+     * Only your own companies unless you hold `companies.view_all`. `search` matches name, email and phone; `sort` takes `name` or `created_at`; filters: `owner_id`, `tag_id`.
      */
     public function index(Request $request): AnonymousResourceCollection
     {
         Gate::authorize('viewAny', Company::class);
 
         return CompanyResource::collection(
-            CompanyList::query($request)->with(self::WITH)->paginate(ListQuery::perPage($request))->withQueryString(),
+            CompanyList::query($request)->visibleTo($request->user())->with(self::WITH)->paginate(ListQuery::perPage($request))->withQueryString(),
         );
     }
 

@@ -2,9 +2,10 @@
 
 namespace App\Policies;
 
+use App\Models\Company;
 use App\Models\User;
 
-/** Superadmin is handled by Gate::before. Permissions are declared in config/permissions.php. */
+/** Superadmin is handled by Gate::before. Without `companies.view_all` a user reaches only the companies they own. */
 class CompanyPolicy
 {
     public function viewAny(User $user): bool
@@ -12,9 +13,9 @@ class CompanyPolicy
         return $user->checkPermissionTo('companies.view');
     }
 
-    public function view(User $user): bool
+    public function view(User $user, Company $company): bool
     {
-        return $user->checkPermissionTo('companies.view');
+        return $user->checkPermissionTo('companies.view') && $company->isVisibleTo($user);
     }
 
     public function create(User $user): bool
@@ -22,13 +23,13 @@ class CompanyPolicy
         return $user->checkPermissionTo('companies.create');
     }
 
-    public function update(User $user): bool
+    public function update(User $user, Company $company): bool
     {
-        return $user->checkPermissionTo('companies.update');
+        return $user->checkPermissionTo('companies.update') && $company->isVisibleTo($user);
     }
 
-    public function delete(User $user): bool
+    public function delete(User $user, Company $company): bool
     {
-        return $user->checkPermissionTo('companies.delete');
+        return $user->checkPermissionTo('companies.delete') && $company->isVisibleTo($user);
     }
 }

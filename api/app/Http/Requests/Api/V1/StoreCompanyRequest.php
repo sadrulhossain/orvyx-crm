@@ -22,7 +22,7 @@ class StoreCompanyRequest extends FormRequest
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
             'address' => ['nullable', 'string', 'max:2000'],
-            'owner_id' => ['nullable', 'integer', CrmRules::owner()],
+            'owner_id' => CrmRules::restrictedOwner($this->user(), 'companies'),
             ...CrmRules::tags(),
         ];
     }

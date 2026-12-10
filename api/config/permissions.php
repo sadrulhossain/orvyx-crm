@@ -12,7 +12,7 @@
 */
 
 /* Every CRM permission: what an admin and a sales manager get. */
-$sales = ['leads.view_all', 'deals.view_all', 'activities.view_all', 'email_logs.view_all', 'email_logs.view', 'email_logs.create'];
+$sales = ['companies.view_all', 'contacts.view_all', 'leads.view_all', 'deals.view_all', 'activities.view_all', 'email_logs.view_all', 'email_logs.view', 'email_logs.create'];
 
 foreach (['companies', 'contacts', 'leads', 'deals', 'pipelines', 'tags', 'activities', 'email_templates'] as $module) {
     foreach (['view', 'create', 'update', 'delete'] as $action) {
@@ -63,12 +63,14 @@ return [
             'create' => 'Create Companies',
             'update' => 'Edit Companies',
             'delete' => 'Delete Companies',
+            'view_all' => 'See and assign every company, not only own ones',
         ],
         'contacts' => [
             'view' => 'View Contacts',
             'create' => 'Create Contacts',
             'update' => 'Edit Contacts',
             'delete' => 'Delete Contacts',
+            'view_all' => 'See and assign every contact, not only own ones',
         ],
         'leads' => [
             'view' => 'View Leads',

@@ -14,7 +14,7 @@ beforeEach(function () {
 });
 
 it('converts once into a deal, reusing the company', function () {
-    $company = Company::create(['name' => 'Acme Ltd']);
+    $company = Company::create(['name' => 'Acme Ltd', 'owner_id' => $this->rep->id]);
     $id = $this->postJson('/api/v1/leads', ['name' => 'Rina', 'email' => 'rina@example.test', 'company_name' => 'acme ltd', 'score' => 70])->json('data.id');
 
     $this->postJson("/api/v1/leads/{$id}/convert", ['amount' => 5000])

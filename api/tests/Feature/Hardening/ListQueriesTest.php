@@ -47,7 +47,7 @@ it('runs the same number of queries for 2 rows as for 12 on every list endpoint'
     $this->seed(PipelineModuleSeeder::class);
     $user = actingAsRole('all', [
         'companies.view', 'contacts.view', 'leads.view', 'deals.view', 'activities.view', 'email_logs.view', 'tags.view', 'pipelines.view',
-        'leads.view_all', 'deals.view_all', 'activities.view_all', 'email_logs.view_all', 'reports.view',
+        'companies.view_all', 'contacts.view_all', 'leads.view_all', 'deals.view_all', 'activities.view_all', 'email_logs.view_all', 'reports.view',
     ]);
 
     crmRecords(2, $user);

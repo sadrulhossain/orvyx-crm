@@ -23,14 +23,14 @@ class ContactController extends Controller
     /**
      * List Contacts
      *
-     * `search` matches name, email and phone; `sort` takes `name`, `email` or `created_at`; filters: `company_id`, `owner_id`, `tag_id`.
+     * Only your own contacts unless you hold `contacts.view_all`. `search` matches name, email and phone; `sort` takes `name`, `email` or `created_at`; filters: `company_id`, `owner_id`, `tag_id`.
      */
     public function index(Request $request): AnonymousResourceCollection
     {
         Gate::authorize('viewAny', Contact::class);
 
         return ContactResource::collection(
-            ContactList::query($request)->with(self::WITH)->paginate(ListQuery::perPage($request))->withQueryString(),
+            ContactList::query($request)->visibleTo($request->user())->with(self::WITH)->paginate(ListQuery::perPage($request))->withQueryString(),
         );
     }
 

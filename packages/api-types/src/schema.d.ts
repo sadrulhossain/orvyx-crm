@@ -128,7 +128,7 @@ export interface paths {
         };
         /**
          * List Companies
-         * @description `search` matches name, email and phone; `sort` takes `name` or `created_at`; filters: `owner_id`, `tag_id`.
+         * @description Only your own companies unless you hold `companies.view_all`. `search` matches name, email and phone; `sort` takes `name` or `created_at`; filters: `owner_id`, `tag_id`.
          */
         get: operations["companies.index"];
         put?: never;
@@ -168,7 +168,7 @@ export interface paths {
         };
         /**
          * List Contacts
-         * @description `search` matches name, email and phone; `sort` takes `name`, `email` or `created_at`; filters: `company_id`, `owner_id`, `tag_id`.
+         * @description Only your own contacts unless you hold `contacts.view_all`. `search` matches name, email and phone; `sort` takes `name`, `email` or `created_at`; filters: `company_id`, `owner_id`, `tag_id`.
          */
         get: operations["contacts.index"];
         put?: never;
@@ -206,7 +206,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
+        /** Export as CSV (same search, sort and filters as the list; limited to the records you may see) */
         get: operations["v1.crmCsv.export_51"];
         put?: never;
         post?: never;
@@ -246,7 +246,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
+        /** Export as CSV (same search, sort and filters as the list; limited to the records you may see) */
         get: operations["v1.crmCsv.export_53"];
         put?: never;
         post?: never;
@@ -286,7 +286,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
+        /** Export as CSV (same search, sort and filters as the list; limited to the records you may see) */
         get: operations["v1.crmCsv.export_55"];
         put?: never;
         post?: never;
@@ -1758,7 +1758,7 @@ export interface components {
             icon?: string | null;
             active?: boolean;
             /** @enum {string|null} */
-            permission_name?: "dashboard.view" | "reports.view" | "users.view" | "users.create" | "users.update" | "users.delete" | "roles.view" | "roles.create" | "roles.update" | "roles.delete" | "menus.view" | "menus.create" | "menus.update" | "menus.delete" | "settings.view" | "settings.update" | "audit.view" | "notification_templates.view" | "notification_templates.update" | "companies.view" | "companies.create" | "companies.update" | "companies.delete" | "contacts.view" | "contacts.create" | "contacts.update" | "contacts.delete" | "leads.view" | "leads.create" | "leads.update" | "leads.delete" | "leads.view_all" | "pipelines.view" | "pipelines.create" | "pipelines.update" | "pipelines.delete" | "deals.view" | "deals.create" | "deals.update" | "deals.delete" | "deals.view_all" | "tags.view" | "tags.create" | "tags.update" | "tags.delete" | "activities.view" | "activities.create" | "activities.update" | "activities.delete" | "activities.view_all" | "email_templates.view" | "email_templates.create" | "email_templates.update" | "email_templates.delete" | "email_logs.view" | "email_logs.create" | "email_logs.view_all" | null;
+            permission_name?: "dashboard.view" | "reports.view" | "users.view" | "users.create" | "users.update" | "users.delete" | "roles.view" | "roles.create" | "roles.update" | "roles.delete" | "menus.view" | "menus.create" | "menus.update" | "menus.delete" | "settings.view" | "settings.update" | "audit.view" | "notification_templates.view" | "notification_templates.update" | "companies.view" | "companies.create" | "companies.update" | "companies.delete" | "companies.view_all" | "contacts.view" | "contacts.create" | "contacts.update" | "contacts.delete" | "contacts.view_all" | "leads.view" | "leads.create" | "leads.update" | "leads.delete" | "leads.view_all" | "pipelines.view" | "pipelines.create" | "pipelines.update" | "pipelines.delete" | "deals.view" | "deals.create" | "deals.update" | "deals.delete" | "deals.view_all" | "tags.view" | "tags.create" | "tags.update" | "tags.delete" | "activities.view" | "activities.create" | "activities.update" | "activities.delete" | "activities.view_all" | "email_templates.view" | "email_templates.create" | "email_templates.update" | "email_templates.delete" | "email_logs.view" | "email_logs.create" | "email_logs.view_all" | null;
             path?: string | null;
         };
         /** StorePipelineRequest */
@@ -1806,30 +1806,6 @@ export interface components {
             created_at: string | null;
             /** Format: date-time */
             updated_at: string | null;
-        };
-        /** UpdateCompanyRequest */
-        UpdateCompanyRequest: {
-            name?: string;
-            industry?: string | null;
-            /** Format: uri */
-            website?: string | null;
-            /** Format: email */
-            email?: string | null;
-            phone?: string | null;
-            address?: string | null;
-            owner_id?: number | null;
-            tags?: number[];
-        };
-        /** UpdateContactRequest */
-        UpdateContactRequest: {
-            name?: string;
-            /** Format: email */
-            email?: string | null;
-            phone?: string | null;
-            job_title?: string | null;
-            company_id?: number | null;
-            owner_id?: number | null;
-            tags?: number[];
         };
         /** UpdateEmailTemplateRequest */
         UpdateEmailTemplateRequest: {
@@ -2350,7 +2326,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Paginated set of `CompanyResource` */
+            /** @description Array of `CompanyResource` */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -2358,31 +2334,6 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["CompanyResource"][];
-                        links: {
-                            first: string | null;
-                            last: string | null;
-                            prev: string | null;
-                            next: string | null;
-                        };
-                        meta: {
-                            current_page: number;
-                            from: number | null;
-                            last_page: number;
-                            /** @description Generated paginator links. */
-                            links: {
-                                url: string | null;
-                                label: string;
-                                active: boolean;
-                            }[];
-                            /** @description Base path for paginator generated URLs. */
-                            path: string | null;
-                            /** @description Number of items shown per page. */
-                            per_page: number;
-                            /** @description Number of the last item in the slice. */
-                            to: number | null;
-                            /** @description Total number of items being paginated. */
-                            total: number;
-                        };
                     };
                 };
             };
@@ -2457,11 +2408,7 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["UpdateCompanyRequest"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description `CompanyResource` */
             200: {
@@ -2513,7 +2460,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Paginated set of `ContactResource` */
+            /** @description Array of `ContactResource` */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -2521,31 +2468,6 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["ContactResource"][];
-                        links: {
-                            first: string | null;
-                            last: string | null;
-                            prev: string | null;
-                            next: string | null;
-                        };
-                        meta: {
-                            current_page: number;
-                            from: number | null;
-                            last_page: number;
-                            /** @description Generated paginator links. */
-                            links: {
-                                url: string | null;
-                                label: string;
-                                active: boolean;
-                            }[];
-                            /** @description Base path for paginator generated URLs. */
-                            path: string | null;
-                            /** @description Number of items shown per page. */
-                            per_page: number;
-                            /** @description Number of the last item in the slice. */
-                            to: number | null;
-                            /** @description Total number of items being paginated. */
-                            total: number;
-                        };
                     };
                 };
             };
@@ -2620,11 +2542,7 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["UpdateContactRequest"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description `ContactResource` */
             200: {
@@ -3113,7 +3031,21 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
         };
     };
     "v1.duplicate.merge_58": {
@@ -3158,7 +3090,21 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
             422: components["responses"]["ValidationException"];
         };
     };
@@ -3182,7 +3128,21 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
         };
     };
     "v1.duplicate.merge_60": {
@@ -3227,7 +3187,21 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
             422: components["responses"]["ValidationException"];
         };
     };

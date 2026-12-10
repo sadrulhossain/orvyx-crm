@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use App\Models\Concerns\Auditable;
-use App\Models\Concerns\HasOwner;
 use App\Models\Concerns\HasTags;
+use App\Models\Concerns\RestrictedToOwner;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['name', 'email', 'phone', 'job_title', 'company_id', 'owner_id'])]
 class Contact extends Model
 {
-    use Auditable, HasOwner, HasTags;
+    use Auditable, HasTags, RestrictedToOwner;
 
     protected function casts(): array
     {

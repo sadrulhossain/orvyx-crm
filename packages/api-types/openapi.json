@@ -712,14 +712,14 @@
         "/v1/companies": {
             "get": {
                 "operationId": "companies.index",
-                "description": "`search` matches name, email and phone; `sort` takes `name` or `created_at`; filters: `owner_id`, `tag_id`.",
+                "description": "Only your own companies unless you hold `companies.view_all`. `search` matches name, email and phone; `sort` takes `name` or `created_at`; filters: `owner_id`, `tag_id`.",
                 "summary": "List Companies",
                 "tags": [
                     "Company"
                 ],
                 "responses": {
                     "200": {
-                        "description": "Paginated set of `CompanyResource`",
+                        "description": "Array of `CompanyResource`",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -730,128 +730,10 @@
                                             "items": {
                                                 "$ref": "#/components/schemas/CompanyResource"
                                             }
-                                        },
-                                        "links": {
-                                            "type": "object",
-                                            "properties": {
-                                                "first": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                },
-                                                "last": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                },
-                                                "prev": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                },
-                                                "next": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                }
-                                            },
-                                            "required": [
-                                                "first",
-                                                "last",
-                                                "prev",
-                                                "next"
-                                            ]
-                                        },
-                                        "meta": {
-                                            "type": "object",
-                                            "properties": {
-                                                "current_page": {
-                                                    "type": "integer",
-                                                    "minimum": 1
-                                                },
-                                                "from": {
-                                                    "type": [
-                                                        "integer",
-                                                        "null"
-                                                    ],
-                                                    "minimum": 1
-                                                },
-                                                "last_page": {
-                                                    "type": "integer",
-                                                    "minimum": 1
-                                                },
-                                                "links": {
-                                                    "type": "array",
-                                                    "description": "Generated paginator links.",
-                                                    "items": {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "url": {
-                                                                "type": [
-                                                                    "string",
-                                                                    "null"
-                                                                ]
-                                                            },
-                                                            "label": {
-                                                                "type": "string"
-                                                            },
-                                                            "active": {
-                                                                "type": "boolean"
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "url",
-                                                            "label",
-                                                            "active"
-                                                        ]
-                                                    }
-                                                },
-                                                "path": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ],
-                                                    "description": "Base path for paginator generated URLs."
-                                                },
-                                                "per_page": {
-                                                    "type": "integer",
-                                                    "description": "Number of items shown per page.",
-                                                    "minimum": 0
-                                                },
-                                                "to": {
-                                                    "type": [
-                                                        "integer",
-                                                        "null"
-                                                    ],
-                                                    "description": "Number of the last item in the slice.",
-                                                    "minimum": 1
-                                                },
-                                                "total": {
-                                                    "type": "integer",
-                                                    "description": "Total number of items being paginated.",
-                                                    "minimum": 0
-                                                }
-                                            },
-                                            "required": [
-                                                "current_page",
-                                                "from",
-                                                "last_page",
-                                                "links",
-                                                "path",
-                                                "per_page",
-                                                "to",
-                                                "total"
-                                            ]
                                         }
                                     },
                                     "required": [
-                                        "data",
-                                        "links",
-                                        "meta"
+                                        "data"
                                     ]
                                 }
                             }
@@ -977,15 +859,6 @@
                         }
                     }
                 ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/UpdateCompanyRequest"
-                            }
-                        }
-                    }
-                },
                 "responses": {
                     "200": {
                         "description": "`CompanyResource`",
@@ -1055,14 +928,14 @@
         "/v1/contacts": {
             "get": {
                 "operationId": "contacts.index",
-                "description": "`search` matches name, email and phone; `sort` takes `name`, `email` or `created_at`; filters: `company_id`, `owner_id`, `tag_id`.",
+                "description": "Only your own contacts unless you hold `contacts.view_all`. `search` matches name, email and phone; `sort` takes `name`, `email` or `created_at`; filters: `company_id`, `owner_id`, `tag_id`.",
                 "summary": "List Contacts",
                 "tags": [
                     "Contact"
                 ],
                 "responses": {
                     "200": {
-                        "description": "Paginated set of `ContactResource`",
+                        "description": "Array of `ContactResource`",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -1073,128 +946,10 @@
                                             "items": {
                                                 "$ref": "#/components/schemas/ContactResource"
                                             }
-                                        },
-                                        "links": {
-                                            "type": "object",
-                                            "properties": {
-                                                "first": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                },
-                                                "last": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                },
-                                                "prev": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                },
-                                                "next": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                }
-                                            },
-                                            "required": [
-                                                "first",
-                                                "last",
-                                                "prev",
-                                                "next"
-                                            ]
-                                        },
-                                        "meta": {
-                                            "type": "object",
-                                            "properties": {
-                                                "current_page": {
-                                                    "type": "integer",
-                                                    "minimum": 1
-                                                },
-                                                "from": {
-                                                    "type": [
-                                                        "integer",
-                                                        "null"
-                                                    ],
-                                                    "minimum": 1
-                                                },
-                                                "last_page": {
-                                                    "type": "integer",
-                                                    "minimum": 1
-                                                },
-                                                "links": {
-                                                    "type": "array",
-                                                    "description": "Generated paginator links.",
-                                                    "items": {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "url": {
-                                                                "type": [
-                                                                    "string",
-                                                                    "null"
-                                                                ]
-                                                            },
-                                                            "label": {
-                                                                "type": "string"
-                                                            },
-                                                            "active": {
-                                                                "type": "boolean"
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "url",
-                                                            "label",
-                                                            "active"
-                                                        ]
-                                                    }
-                                                },
-                                                "path": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ],
-                                                    "description": "Base path for paginator generated URLs."
-                                                },
-                                                "per_page": {
-                                                    "type": "integer",
-                                                    "description": "Number of items shown per page.",
-                                                    "minimum": 0
-                                                },
-                                                "to": {
-                                                    "type": [
-                                                        "integer",
-                                                        "null"
-                                                    ],
-                                                    "description": "Number of the last item in the slice.",
-                                                    "minimum": 1
-                                                },
-                                                "total": {
-                                                    "type": "integer",
-                                                    "description": "Total number of items being paginated.",
-                                                    "minimum": 0
-                                                }
-                                            },
-                                            "required": [
-                                                "current_page",
-                                                "from",
-                                                "last_page",
-                                                "links",
-                                                "path",
-                                                "per_page",
-                                                "to",
-                                                "total"
-                                            ]
                                         }
                                     },
                                     "required": [
-                                        "data",
-                                        "links",
-                                        "meta"
+                                        "data"
                                     ]
                                 }
                             }
@@ -1320,15 +1075,6 @@
                         }
                     }
                 ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/UpdateContactRequest"
-                            }
-                        }
-                    }
-                },
                 "responses": {
                     "200": {
                         "description": "`ContactResource`",
@@ -1398,7 +1144,7 @@
         "/v1/contacts/export": {
             "get": {
                 "operationId": "v1.crmCsv.export_51",
-                "summary": "Export as CSV (same search, sort and filters as the list; deals are limited to those you may see)",
+                "summary": "Export as CSV (same search, sort and filters as the list; limited to the records you may see)",
                 "tags": [
                     "CrmCsv"
                 ],
@@ -1543,7 +1289,7 @@
         "/v1/companies/export": {
             "get": {
                 "operationId": "v1.crmCsv.export_53",
-                "summary": "Export as CSV (same search, sort and filters as the list; deals are limited to those you may see)",
+                "summary": "Export as CSV (same search, sort and filters as the list; limited to the records you may see)",
                 "tags": [
                     "CrmCsv"
                 ],
@@ -1688,7 +1434,7 @@
         "/v1/deals/export": {
             "get": {
                 "operationId": "v1.crmCsv.export_55",
-                "summary": "Export as CSV (same search, sort and filters as the list; deals are limited to those you may see)",
+                "summary": "Export as CSV (same search, sort and filters as the list; limited to the records you may see)",
                 "tags": [
                     "CrmCsv"
                 ],
@@ -2255,7 +2001,26 @@
                         }
                     },
                     "403": {
-                        "$ref": "#/components/responses/AuthorizationException"
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                ""
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -2395,7 +2160,26 @@
                         }
                     },
                     "403": {
-                        "$ref": "#/components/responses/AuthorizationException"
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                ""
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
@@ -2434,7 +2218,26 @@
                         }
                     },
                     "403": {
-                        "$ref": "#/components/responses/AuthorizationException"
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                ""
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -2574,7 +2377,26 @@
                         }
                     },
                     "403": {
-                        "$ref": "#/components/responses/AuthorizationException"
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                ""
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
@@ -8193,10 +8015,12 @@
                             "companies.create",
                             "companies.update",
                             "companies.delete",
+                            "companies.view_all",
                             "contacts.view",
                             "contacts.create",
                             "contacts.update",
                             "contacts.delete",
+                            "contacts.view_all",
                             "leads.view",
                             "leads.create",
                             "leads.update",
@@ -8400,119 +8224,6 @@
                     "updated_at"
                 ],
                 "title": "TagResource"
-            },
-            "UpdateCompanyRequest": {
-                "type": "object",
-                "properties": {
-                    "name": {
-                        "type": "string",
-                        "maxLength": 255
-                    },
-                    "industry": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "maxLength": 255
-                    },
-                    "website": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "format": "uri",
-                        "maxLength": 255
-                    },
-                    "email": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "format": "email",
-                        "maxLength": 255
-                    },
-                    "phone": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "maxLength": 50
-                    },
-                    "address": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "maxLength": 2000
-                    },
-                    "owner_id": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ]
-                    },
-                    "tags": {
-                        "type": "array",
-                        "items": {
-                            "type": "integer"
-                        },
-                        "maxItems": 20,
-                        "uniqueItems": true
-                    }
-                },
-                "title": "UpdateCompanyRequest"
-            },
-            "UpdateContactRequest": {
-                "type": "object",
-                "properties": {
-                    "name": {
-                        "type": "string",
-                        "maxLength": 255
-                    },
-                    "email": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "format": "email",
-                        "maxLength": 255
-                    },
-                    "phone": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "maxLength": 50
-                    },
-                    "job_title": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "maxLength": 255
-                    },
-                    "company_id": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ]
-                    },
-                    "owner_id": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ]
-                    },
-                    "tags": {
-                        "type": "array",
-                        "items": {
-                            "type": "integer"
-                        },
-                        "maxItems": 20,
-                        "uniqueItems": true
-                    }
-                },
-                "title": "UpdateContactRequest"
             },
             "UpdateEmailTemplateRequest": {
                 "type": "object",
