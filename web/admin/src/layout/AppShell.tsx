@@ -1,5 +1,7 @@
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { api } from '../api'
 import { signOut } from '../auth/signOut'
 import { useAuth } from '../auth/store'
 import { Brand } from '../components/Brand'
@@ -13,6 +15,22 @@ import type { MenuItem } from '../types'
 
 const navLink = 'flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-sidebar-text transition-colors hover:bg-white/30 dark:hover:bg-white/10'
 const navActive = '!bg-primary-600 !text-white shadow-md'
+
+/** On the demo site every page says the data is invented. */
+function SampleDataNotice() {
+  const demo = useQuery({
+    queryKey: ['demo'],
+    staleTime: 10 * 60_000,
+    retry: false,
+    queryFn: async () => ((await api.request('GET', '/v1/meta/demo')) as { data: { enabled: boolean } }).data.enabled,
+  })
+
+  return demo.data ? (
+    <p role="note" className="border-b border-line bg-surface-muted px-4 py-1.5 text-center text-sm font-medium text-warning">
+      Sample data: the people, companies and amounts here are invented.
+    </p>
+  ) : null
+}
 
 const GROUP_ICONS: Record<string, string> = { modules: 'layers', access: 'shield' }
 
@@ -233,6 +251,7 @@ export function AppShell() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
+        <SampleDataNotice />
         <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-line bg-surface/85 px-4 backdrop-blur-md">
           <button type="button" className="btn btn-ghost size-9 !p-0 lg:hidden" onClick={() => setDrawer(true)} aria-label="Open menu">
             <Icon name="menu" className="size-5" />

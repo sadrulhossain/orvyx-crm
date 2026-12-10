@@ -1397,7 +1397,7 @@
         },
         "/v1/contacts/export": {
             "get": {
-                "operationId": "v1.crmCsv.export_50",
+                "operationId": "v1.crmCsv.export_51",
                 "summary": "Export as CSV (same search, sort and filters as the list; deals are limited to those you may see)",
                 "tags": [
                     "CrmCsv"
@@ -1436,7 +1436,7 @@
         },
         "/v1/contacts/import": {
             "post": {
-                "operationId": "v1.crmCsv.import_51",
+                "operationId": "v1.crmCsv.import_52",
                 "description": "Send `file` (CSV UTF-8, first line names the columns). The file is checked and imported in the queue, all or nothing:\npoll `GET imports/{id}`. Contacts and companies that match an existing record by email or phone are skipped. You become the owner.\nColumns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;\ndeals `title, amount, stage, status, expected_close_date, company, contact_email`.",
                 "summary": "Import from CSV (queued)",
                 "tags": [
@@ -1542,7 +1542,7 @@
         },
         "/v1/companies/export": {
             "get": {
-                "operationId": "v1.crmCsv.export_52",
+                "operationId": "v1.crmCsv.export_53",
                 "summary": "Export as CSV (same search, sort and filters as the list; deals are limited to those you may see)",
                 "tags": [
                     "CrmCsv"
@@ -1581,7 +1581,7 @@
         },
         "/v1/companies/import": {
             "post": {
-                "operationId": "v1.crmCsv.import_53",
+                "operationId": "v1.crmCsv.import_54",
                 "description": "Send `file` (CSV UTF-8, first line names the columns). The file is checked and imported in the queue, all or nothing:\npoll `GET imports/{id}`. Contacts and companies that match an existing record by email or phone are skipped. You become the owner.\nColumns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;\ndeals `title, amount, stage, status, expected_close_date, company, contact_email`.",
                 "summary": "Import from CSV (queued)",
                 "tags": [
@@ -1687,7 +1687,7 @@
         },
         "/v1/deals/export": {
             "get": {
-                "operationId": "v1.crmCsv.export_54",
+                "operationId": "v1.crmCsv.export_55",
                 "summary": "Export as CSV (same search, sort and filters as the list; deals are limited to those you may see)",
                 "tags": [
                     "CrmCsv"
@@ -1726,7 +1726,7 @@
         },
         "/v1/deals/import": {
             "post": {
-                "operationId": "v1.crmCsv.import_55",
+                "operationId": "v1.crmCsv.import_56",
                 "description": "Send `file` (CSV UTF-8, first line names the columns). The file is checked and imported in the queue, all or nothing:\npoll `GET imports/{id}`. Contacts and companies that match an existing record by email or phone are skipped. You become the owner.\nColumns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;\ndeals `title, amount, stage, status, expected_close_date, company, contact_email`.",
                 "summary": "Import from CSV (queued)",
                 "tags": [
@@ -2190,9 +2190,46 @@
                 }
             }
         },
+        "/v1/meta/demo": {
+            "get": {
+                "operationId": "v1.demo",
+                "summary": "Whether this is the demo site (the admin shows a \"Sample data\" notice when it is)",
+                "tags": [
+                    "Demo"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "enabled": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "enabled"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/v1/contacts/duplicates": {
             "get": {
-                "operationId": "v1.duplicate.index_56",
+                "operationId": "v1.duplicate.index_57",
                 "summary": "Duplicate groups: records that share an email or a phone number. Each group lists the full records to compare",
                 "tags": [
                     "Duplicate"
@@ -2228,7 +2265,7 @@
         },
         "/v1/contacts/merge": {
             "post": {
-                "operationId": "v1.duplicate.merge_57",
+                "operationId": "v1.duplicate.merge_58",
                 "description": "Keeps `keep_id`, removes `merge_ids` and moves their deals, leads, activities, files and tags to the kept record.\n`values` sets the kept record's fields (pick each from any record); fields left out stay as they are, empty ones\nare filled from the merged records.",
                 "summary": "Merge duplicates",
                 "tags": [
@@ -2371,7 +2408,7 @@
         },
         "/v1/companies/duplicates": {
             "get": {
-                "operationId": "v1.duplicate.index_58",
+                "operationId": "v1.duplicate.index_59",
                 "summary": "Duplicate groups: records that share an email or a phone number. Each group lists the full records to compare",
                 "tags": [
                     "Duplicate"
@@ -2407,7 +2444,7 @@
         },
         "/v1/companies/merge": {
             "post": {
-                "operationId": "v1.duplicate.merge_59",
+                "operationId": "v1.duplicate.merge_60",
                 "description": "Keeps `keep_id`, removes `merge_ids` and moves their deals, leads, activities, files and tags to the kept record.\n`values` sets the kept record's fields (pick each from any record); fields left out stay as they are, empty ones\nare filled from the merged records.",
                 "summary": "Merge duplicates",
                 "tags": [

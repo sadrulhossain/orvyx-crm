@@ -54,7 +54,31 @@ Daily commands:
 
 The final check for a phase is one script: `sh scripts/check.sh` (compose configs, shell syntax, nginx, Pint, Larastan, Pest, composer audit, route audit, secrets, version floors). Everything runs through `docker compose` and `sh`; there is no Makefile.
 
-Browser tests (Playwright, official image): `docker compose --profile e2e run --rm --no-deps -T e2e npx playwright test`.
+Browser tests (Playwright, official image): `docker compose --profile e2e run --rm --no-deps -T e2e npx playwright test`. `e2e/mobile.spec.ts` checks that pipeline, tasks, contacts and reports fit a 375 px phone (set `E2E_EMAIL` and `E2E_PASSWORD`, e.g. a demo login).
+
+## Demo data
+
+A demo site with invented people, companies and BDT amounts (about 80 companies, 250 contacts, 120 leads, 2 pipelines, 90 deals and 1,500 activities over the last 9 months, with tasks due today, overdue and upcoming).
+
+```sh
+# api/.env: DEMO_MODE=true and DEMO_PASSWORD=<12+ characters>
+sh scripts/demo.sh         # seed the demo (idempotent; does nothing when it is already there)
+sh scripts/demo-reset.sh   # wipe the database and seed everything again (ALL DATA IS LOST)
+```
+
+With `DEMO_MODE=true` the sign-in page lists the demo logins and the admin shows a "Sample data" notice; every response carries `noindex`.
+
+| Role | Login | Password |
+|------|-------|----------|
+| Admin | `demo.admin@example.test` | `DEMO_PASSWORD` |
+| Sales manager | `demo.manager@example.test` | `DEMO_PASSWORD` |
+| Sales rep (5 of them) | `demo.rep1@example.test` to `demo.rep5@example.test` | `DEMO_PASSWORD` |
+
+The public contact form is served by the API at `/forms/contact` (a visitor becomes an unowned `website` lead).
+
+## Screens
+
+Dashboard (sales tiles), Companies, Contacts, Leads, Deals (board and list), Pipelines, Tags, My tasks (activities), Email templates, Sent emails, Reports, Duplicates (merge), Users, Roles, Menus, Settings, Audit log. Lists import and export CSV where the module offers it (contacts, companies, deals; imports run in the queue).
 
 ## Production
 
