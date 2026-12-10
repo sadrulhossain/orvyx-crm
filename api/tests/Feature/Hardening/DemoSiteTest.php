@@ -7,6 +7,7 @@ use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\Pipeline;
 use App\Models\User;
+use App\Support\Settings;
 use Database\Seeders\DemoSeeder;
 
 it('is off by default: no demo logins, no noindex header', function () {
@@ -33,7 +34,8 @@ it('seeds the full demo once, with consistent relations and nine months of histo
     $this->seed(DemoSeeder::class);
     $this->seed(DemoSeeder::class);
 
-    expect(User::where('email', 'like', 'demo.%@example.test')->count())->toBe(7)
+    expect(Settings::get('currency'))->toBe('BDT')
+        ->and(User::where('email', 'like', 'demo.%@example.test')->count())->toBe(7)
         ->and(Company::count())->toBe(80)->and(Contact::count())->toBe(250)->and(Lead::count())->toBe(120)
         ->and(Pipeline::count())->toBe(2)->and(Deal::count())->toBe(90)->and(Activity::count())->toBe(1500)
         ->and(Deal::min('created_at'))->toBeLessThan(now()->subMonths(8))

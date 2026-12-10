@@ -11,6 +11,7 @@ use App\Models\Pipeline;
 use App\Models\Tag;
 use App\Models\User;
 use App\Support\PipelineWriter;
+use App\Support\Settings;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
@@ -59,6 +60,7 @@ class DemoSeeder extends Seeder
 
         mt_srand(2026);
         $this->call([RolesSeeder::class, PipelineModuleSeeder::class]);
+        Settings::set(['currency' => 'BDT', 'currency_symbol' => '৳']);
 
         Model::withoutEvents(function () use ($password): void {
             $users = $this->users($password);
