@@ -12,3 +12,4 @@ Tick a phase only when it is finished and committed.
 | [x] | CR4 | Reports and import | `feature/phase-cr4-reports-import` |
 | [x] | CR5 | Hardening and demo data | `feature/phase-cr5-hardening-demo` |
 | [x] | CR6 | Drawn sidebar image | `feature/phase-cr6-sidebar-image` |
+| [x] | CR7 | Owner scope for contacts and companies | `feature/phase-cr7-owner-scope-contacts` |

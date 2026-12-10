@@ -98,7 +98,7 @@ it('exports contacts and the deals the user may see', function () {
 });
 
 it('lists duplicate groups by email or phone, also through a third record', function () {
-    actingAsRole('rep', ['contacts.update']);
+    actingAsRole('rep', ['contacts.update', 'contacts.view_all']);
     Contact::create(['name' => 'A', 'email' => 'x@example.com']);
     Contact::create(['name' => 'B', 'email' => 'X@example.com', 'phone' => '+8801711000222']);
     Contact::create(['name' => 'C', 'phone' => '01711-000222']);
@@ -109,7 +109,7 @@ it('lists duplicate groups by email or phone, also through a third record', func
 });
 
 it('merges duplicates: keeps one, moves relations, fills blanks and unions tags', function () {
-    actingAsRole('rep', ['contacts.update', 'contacts.delete']);
+    actingAsRole('rep', ['contacts.update', 'contacts.delete', 'contacts.view_all']);
     $tagA = Tag::create(['name' => 'A']);
     $tagB = Tag::create(['name' => 'B']);
     $keep = Contact::create(['name' => 'Keep', 'email' => 'k@example.com']);
@@ -133,10 +133,10 @@ it('rejects a merge without delete permission or with bad input', function () {
     $a = Company::create(['name' => 'A']);
     $b = Company::create(['name' => 'B']);
 
-    actingAsRole('editor', ['companies.update']);
+    actingAsRole('editor', ['companies.update', 'companies.view_all']);
     $this->postJson('/api/v1/companies/merge', ['keep_id' => $a->id, 'merge_ids' => [$b->id]])->assertForbidden();
 
-    actingAsRole('full', ['companies.update', 'companies.delete']);
+    actingAsRole('full', ['companies.update', 'companies.delete', 'companies.view_all']);
     $this->postJson('/api/v1/companies/merge', ['keep_id' => $a->id, 'merge_ids' => [$a->id]])->assertUnprocessable()->assertJsonStructure(['error' => ['details' => ['merge_ids.0']]]);
     $this->postJson('/api/v1/companies/merge', ['keep_id' => 999999, 'merge_ids' => []])->assertUnprocessable()->assertJsonStructure(['error' => ['details' => ['keep_id', 'merge_ids']]]);
 });

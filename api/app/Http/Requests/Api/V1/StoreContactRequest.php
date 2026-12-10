@@ -4,7 +4,6 @@ namespace App\Http\Requests\Api\V1;
 
 use App\Models\Contact;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreContactRequest extends FormRequest
 {
@@ -21,8 +20,8 @@ class StoreContactRequest extends FormRequest
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
             'job_title' => ['nullable', 'string', 'max:255'],
-            'company_id' => ['nullable', 'integer', Rule::exists('companies', 'id')],
-            'owner_id' => ['nullable', 'integer', CrmRules::owner()],
+            'company_id' => ['nullable', 'integer', CrmRules::visible($this->user(), 'companies')],
+            'owner_id' => CrmRules::restrictedOwner($this->user(), 'contacts'),
             ...CrmRules::tags(),
         ];
     }

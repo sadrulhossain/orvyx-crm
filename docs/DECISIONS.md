@@ -40,8 +40,8 @@ Compose project `orvyx-crm`; built images `orvyx-crm-api:local` (dev), `orvyx-cr
 other local stacks can run at the same time.
 
 ## 012 - CRM visibility and roles
-Companies, contacts, pipelines and tags are shared by every user who holds the permission. Leads and deals are limited to the records a user owns unless they hold `leads.view_all` / `deals.view_all`
-(`RestrictedToOwner`: the `visibleTo` scope for lists, `isVisibleTo` in the policy; the owner field is limited the same way). Seeded roles: `admin` and `sales_manager` (everything, including `view_all`), `sales_rep` (no delete, no pipeline or tag changes, own leads and deals).
+Pipelines and tags are shared by every user who holds the permission. Companies, contacts, leads and deals are limited to the records a user owns unless they hold `<module>.view_all`
+(`RestrictedToOwner`: the `visibleTo` scope for lists, `isVisibleTo` in the policy; the owner field is limited the same way). Seeded roles: `admin` and `sales_manager` (everything, including `view_all`), `sales_rep` (no delete, no pipeline or tag changes, own companies, contacts, leads and deals). A rep can link a deal or contact only to companies and contacts they may see; duplicate groups, merges and exports cover the same set.
 Stages belong to their pipeline and are saved through the pipeline endpoints (`pipelines.*`). A lead converts once into a deal (`POST leads/{lead}/convert`), reusing a company by name and a contact by email.
 
 Activities (call, email, meeting, note, task) hang on one lead, deal, contact or company (`related_type` + `related_id`); the record must be visible to the author. Like leads, a user sees only their own unless they hold `activities.view_all`. A record's timeline and "My tasks" are filters of `GET activities`. `crm:task-reminders` (hourly) notifies the owner once of an open task due within a day; changing the due date resets it.

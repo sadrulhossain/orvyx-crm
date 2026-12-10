@@ -2,8 +2,10 @@
 
 namespace App\Support;
 
+use App\Models\Company;
+use App\Models\Contact;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 
 /**
  * Duplicate detection for contacts and companies: two records match when they share an email
@@ -46,12 +48,12 @@ final class Duplicates
     /**
      * Groups of two or more records that match each other, directly or through a third.
      *
-     * @param  class-string<Model>  $model
+     * @param  class-string<Contact|Company>  $model
      * @return list<list<array{id: int, name: string, email: ?string, phone: ?string}>>
      */
-    public static function groups(string $model): array
+    public static function groups(string $model, User $user): array
     {
-        $rows = DB::table((new $model)->getTable())->select('id', 'name', 'email', 'phone')->orderBy('id')->get();
+        $rows = $model::query()->visibleTo($user)->toBase()->select('id', 'name', 'email', 'phone')->orderBy('id')->get();
         $parent = [];
         $find = function (int $id) use (&$parent, &$find): int {
             $parent[$id] ??= $id;

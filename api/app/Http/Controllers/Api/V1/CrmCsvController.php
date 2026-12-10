@@ -26,7 +26,7 @@ class CrmCsvController extends Controller
 {
     private const MODELS = ['contacts' => Contact::class, 'companies' => Company::class, 'deals' => Deal::class];
 
-    /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
+    /** Export as CSV (same search, sort and filters as the list; limited to the records you may see) */
     public function export(Request $request, string $type): StreamedResponse
     {
         Gate::authorize('viewAny', self::MODELS[$type]);
@@ -34,11 +34,11 @@ class CrmCsvController extends Controller
         [$headers, $rows] = match ($type) {
             'contacts' => [
                 ['name', 'email', 'phone', 'job_title', 'company', 'owner'],
-                ContactList::query($request)->with(['company', 'owner'])->lazy()->map(fn (Contact $c) => [$c->name, $c->email, $c->phone, $c->job_title, $c->company?->name, $c->owner?->name]),
+                ContactList::query($request)->visibleTo($request->user())->with(['company', 'owner'])->lazy()->map(fn (Contact $c) => [$c->name, $c->email, $c->phone, $c->job_title, $c->company?->name, $c->owner?->name]),
             ],
             'companies' => [
                 ['name', 'industry', 'website', 'email', 'phone', 'address', 'owner'],
-                CompanyList::query($request)->with('owner')->lazy()->map(fn (Company $c) => [$c->name, $c->industry, $c->website, $c->email, $c->phone, $c->address, $c->owner?->name]),
+                CompanyList::query($request)->visibleTo($request->user())->with('owner')->lazy()->map(fn (Company $c) => [$c->name, $c->industry, $c->website, $c->email, $c->phone, $c->address, $c->owner?->name]),
             ],
             default => [
                 ['title', 'amount', 'stage', 'status', 'expected_close_date', 'company', 'contact_email', 'owner'],

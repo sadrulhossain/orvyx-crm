@@ -15,7 +15,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 
 /** Duplicate contacts and companies (same email or phone) and the merge of a group into one record. */
 class DuplicateController extends Controller
@@ -28,14 +27,15 @@ class DuplicateController extends Controller
     ];
 
     /** Duplicate groups: records that share an email or a phone number. Each group lists the full records to compare. */
-    public function index(string $type): JsonResponse
+    public function index(Request $request, string $type): JsonResponse
     {
-        Gate::authorize('update', self::MODELS[$type]);
         $model = self::MODELS[$type];
+        $user = $request->user();
+        abort_unless($user->can("{$type}.update"), 403);
 
         $groups = array_map(fn (array $group): array => [
-            'records' => $model::query()->whereIn('id', array_column($group, 'id'))->orderBy('id')->get(['id', ...self::FIELDS[$type]])->all(),
-        ], Duplicates::groups($model));
+            'records' => $model::query()->visibleTo($user)->whereIn('id', array_column($group, 'id'))->orderBy('id')->get(['id', ...self::FIELDS[$type]])->all(),
+        ], Duplicates::groups($model, $user));
 
         return response()->json(['data' => $groups]);
     }
@@ -50,8 +50,8 @@ class DuplicateController extends Controller
     public function merge(Request $request, string $type): JsonResponse
     {
         $model = self::MODELS[$type];
-        Gate::authorize('update', $model);
-        Gate::authorize('delete', $model);
+        $user = $request->user();
+        abort_unless($user->can("{$type}.update") && $user->can("{$type}.delete"), 403);
         $fields = self::FIELDS[$type];
 
         $data = $request->validate([
@@ -70,9 +70,13 @@ class DuplicateController extends Controller
             'values.owner_id' => ['sometimes', 'nullable', 'integer', 'exists:users,id'],
         ]);
 
-        $kept = DB::transaction(function () use ($model, $type, $data, $fields): Model {
-            $kept = $model::query()->lockForUpdate()->findOrFail($data['keep_id']);
-            $others = $model::query()->whereIn('id', $data['merge_ids'])->orderBy('id')->get();
+        $kept = DB::transaction(function () use ($model, $type, $data, $fields, $user): Model {
+            $kept = $model::query()->visibleTo($user)->lockForUpdate()->findOrFail($data['keep_id']);
+            $others = $model::query()->visibleTo($user)->whereIn('id', $data['merge_ids'])->orderBy('id')->get();
+
+            if ($others->count() !== count($data['merge_ids'])) {
+                abort(404);
+            }
 
             $update = $data['values'] ?? [];
 

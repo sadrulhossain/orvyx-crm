@@ -36,13 +36,13 @@ class LeadConversionController extends Controller
             $company = null;
 
             if ($lead->company_name !== null) {
-                $company = Company::query()->whereRaw('lower(name) = lower(?)', [$lead->company_name])->orderBy('id')->first()
+                $company = Company::query()->visibleTo($request->user())->whereRaw('lower(name) = lower(?)', [$lead->company_name])->orderBy('id')->first()
                     ?? Company::query()->create(['name' => $lead->company_name, 'owner_id' => $owner]);
             }
 
             $contact = $lead->email === null
                 ? null
-                : Contact::query()->whereRaw('lower(email) = lower(?)', [$lead->email])->orderBy('id')->first();
+                : Contact::query()->visibleTo($request->user())->whereRaw('lower(email) = lower(?)', [$lead->email])->orderBy('id')->first();
             $contact ??= Contact::query()->create([
                 'name' => $lead->name,
                 'email' => $lead->email,

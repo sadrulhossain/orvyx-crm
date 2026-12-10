@@ -37,7 +37,7 @@ it('has no update or delete routes', function () {
 
 it('sends the rendered template, logs it and adds an email activity', function () {
     Mail::fake();
-    $user = actingAsRole('rep', ['email_logs.view', 'email_logs.create', 'contacts.view']);
+    $user = actingAsRole('rep', ['email_logs.view', 'email_logs.create', 'contacts.view', 'contacts.view_all']);
     $contact = Contact::create(['name' => 'Ada Lovelace', 'email' => 'ada@example.test']);
 
     $this->postJson('/api/v1/email-logs', ['email_template_id' => template()->id, 'related_type' => 'contact', 'related_id' => $contact->id])
