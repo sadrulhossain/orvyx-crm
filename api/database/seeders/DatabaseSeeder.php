@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             ActivityModuleSeeder::class,
             EmailTemplateModuleSeeder::class,
             EmailLogModuleSeeder::class,
+            ReportModuleSeeder::class,
             // <make:module seeders> new module seeders are added above this line
             SuperadminSeeder::class,
             OauthClientSeeder::class,

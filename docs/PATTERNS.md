@@ -107,3 +107,9 @@ singleton reference: Settings. Paths below are relative to `api/app` unless note
 - Modules come from `make:module`, then the fields are added. Lists are `<Model>List` classes (`CompanyList` ... `DealList`); requests share rules (`CrmRules`), an `Update*Request` extends its `Store*Request` and prefixes `sometimes`.
 - Tags: `use HasTags`, accept `tags: [ids]`, `$model->syncTags($ids)` (audited). Owner: `HasOwner`; `RestrictedToOwner` for records a rep sees only when they own them (leads, deals): `->visibleTo($user)` in lists.
 - Pipelines and stages are saved only through `PipelineWriter::save()`.
+
+## Reports, CSV import and duplicates
+- **Reports**: `Support/Reports` holds the queries, `ReportController` is thin, routes sit under `reports/` with `can:reports.view`. Every query goes through `visibleTo($user)`, so a rep sees own numbers and `*.view_all` holders see everyone's.
+- **Queued CSV import** (contacts, companies, deals): `POST {type}/import` stores the file, creates an `imports` row and dispatches `Jobs/ProcessImport`; the client polls `GET imports/{id}` (`queued|running|done|failed`). Columns and row writers live in `Support/CrmImporters`; the run is all or nothing (`Support/CsvImport`). A writer returns `false` to skip a duplicate. Admin: `CrudPage` `csv.import`, `components/CsvImport` polls. The synchronous users import is unchanged.
+- **Duplicates and merge** (contacts, companies): `Support/Duplicates` matches on email (case-insensitive) or the last 10 digits of the phone, also through a third record. `GET {type}/duplicates`, `POST {type}/merge` (needs `update` and `delete`; moves deals, leads, activities, files and tags, then deletes the others). Admin screen: `/duplicates`.
+- **Demo history**: `php artisan db:seed --class=DemoHistorySeeder` adds 9 months of invented deals, leads and activities for 3 demo reps (idempotent). Not part of `DatabaseSeeder`.

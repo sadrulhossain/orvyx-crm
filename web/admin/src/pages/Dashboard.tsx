@@ -15,7 +15,47 @@ const CARDS: Record<string, [string, string, string]> = {
 /** `2026-12-07` as a calendar date, with no timezone shift. */
 const day = (iso: string, options: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', options)
 
+interface Overview {
+  open_deals: number
+  open_value: string
+  won_this_month: number
+  won_value_this_month: string
+  win_rate: number | null
+  new_leads: number
+  overdue_tasks: number
+}
+
+const bdt = new Intl.NumberFormat('en-BD', { maximumFractionDigits: 0 })
+
+/** The sales numbers; only for users with reports.view. */
+function SalesTiles() {
+  const overview = useQuery({ queryKey: ['reports', 'overview'], queryFn: async () => ((await api.request('GET', '/v1/reports/overview')) as { data: Overview }).data })
+  const o = overview.data
+  if (!o) return null
+
+  const tiles: [string, string][] = [
+    ['Open deals', String(o.open_deals)],
+    ['Open pipeline (BDT)', bdt.format(Number(o.open_value))],
+    ['Won this month (BDT)', bdt.format(Number(o.won_value_this_month))],
+    ['Win rate, 12 months', o.win_rate === null ? '-' : `${o.win_rate}%`],
+    ['New leads', String(o.new_leads)],
+    ['Overdue tasks', String(o.overdue_tasks)],
+  ]
+
+  return (
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6" aria-label="Sales numbers">
+      {tiles.map(([label, value]) => (
+        <Link key={label} to="/reports" className="card p-4 transition hover:border-primary-400">
+          <p className="text-2xl font-bold">{value}</p>
+          <p className="text-ink-muted">{label}</p>
+        </Link>
+      ))}
+    </div>
+  )
+}
+
 export function Dashboard() {
+  const canReports = useAuth((s) => s.user?.permissions.includes('reports.view') ?? false)
   const name = useAuth((s) => s.user?.name)
   const counts = useQuery({
     queryKey: ['dashboard'],
@@ -30,6 +70,8 @@ export function Dashboard() {
         <h1 className="text-2xl font-bold">Dashboard</h1>
         <p className="mt-1 text-white/85">Welcome back, {name}. Here is what is happening in your workspace.</p>
       </header>
+
+      {canReports && <SalesTiles />}
 
       {counts.isError && (
         <p role="alert" className="text-danger">

@@ -7,6 +7,8 @@ import { modules } from './modules'
 import { AuditLogPage } from './pages/AuditLog'
 import { Callback, SignedOut } from './pages/auth'
 import { DealsPage } from './pages/Deals'
+import { DuplicatesPage } from './pages/Duplicates'
+import { ReportsPage } from './pages/Reports'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/errors'
 import { ActivitiesPage } from './pages/Activities'
@@ -51,6 +53,22 @@ export const router = createBrowserRouter([
         element: (
           <RequirePermission permission={`${settings.key}.view`}>
             <SettingsPage config={settings} />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'reports',
+        element: (
+          <RequirePermission permission="reports.view">
+            <ReportsPage />
+          </RequirePermission>
+        ),
+      },
+      {
+        path: 'duplicates',
+        element: (
+          <RequirePermission permission="contacts.update">
+            <DuplicatesPage />
           </RequirePermission>
         ),
       },

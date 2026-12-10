@@ -26,6 +26,9 @@ return [
         'dashboard' => [
             'view' => 'View the dashboard',
         ],
+        'reports' => [
+            'view' => 'View reports (own records, or everyone\'s with the view_all permissions)',
+        ],
         'users' => [
             'view' => 'View users and their sessions',
             'create' => 'Create users',
@@ -120,10 +123,10 @@ return [
     | a role is given those permissions.
     */
     'grants' => [
-        'admin' => ['dashboard.view', 'settings.view', 'settings.update', ...$sales],
-        'sales_manager' => ['dashboard.view', ...$sales],
+        'admin' => ['dashboard.view', 'reports.view', 'settings.view', 'settings.update', ...$sales],
+        'sales_manager' => ['dashboard.view', 'reports.view', ...$sales],
         'sales_rep' => [
-            'dashboard.view',
+            'dashboard.view', 'reports.view',
             'companies.view', 'companies.create', 'companies.update',
             'contacts.view', 'contacts.create', 'contacts.update',
             'leads.view', 'leads.create', 'leads.update',
