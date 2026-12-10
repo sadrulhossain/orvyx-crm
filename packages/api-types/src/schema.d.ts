@@ -199,6 +199,143 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/contacts/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
+        get: operations["v1.crmCsv.export_50"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import from CSV (queued)
+         * @description Send `file` (CSV UTF-8, first line names the columns). The file is checked and imported in the queue, all or nothing:
+         *     poll `GET imports/{id}`. Contacts and companies that match an existing record by email or phone are skipped. You become the owner.
+         *     Columns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;
+         *     deals `title, amount, stage, status, expected_close_date, company, contact_email`.
+         */
+        post: operations["v1.crmCsv.import_51"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
+        get: operations["v1.crmCsv.export_52"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import from CSV (queued)
+         * @description Send `file` (CSV UTF-8, first line names the columns). The file is checked and imported in the queue, all or nothing:
+         *     poll `GET imports/{id}`. Contacts and companies that match an existing record by email or phone are skipped. You become the owner.
+         *     Columns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;
+         *     deals `title, amount, stage, status, expected_close_date, company, contact_email`.
+         */
+        post: operations["v1.crmCsv.import_53"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/deals/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export as CSV (same search, sort and filters as the list; deals are limited to those you may see) */
+        get: operations["v1.crmCsv.export_54"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/deals/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import from CSV (queued)
+         * @description Send `file` (CSV UTF-8, first line names the columns). The file is checked and imported in the queue, all or nothing:
+         *     poll `GET imports/{id}`. Contacts and companies that match an existing record by email or phone are skipped. You become the owner.
+         *     Columns: companies `name, industry, website, email, phone, address`; contacts `name, email, phone, job_title, company`;
+         *     deals `title, amount, stage, status, expected_close_date, company, contact_email`.
+         */
+        post: operations["v1.crmCsv.import_55"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/imports/{import}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Import status: `queued`, `running`, `done` or `failed`, with counts and the per-line `errors` */
+        get: operations["crmCsv.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/dashboard": {
         parameters: {
             query?: never;
@@ -255,6 +392,84 @@ export interface paths {
         post?: never;
         /** Delete a deal */
         delete: operations["deals.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Duplicate groups: records that share an email or a phone number. Each group lists the full records to compare */
+        get: operations["v1.duplicate.index_56"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/contacts/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge duplicates
+         * @description Keeps `keep_id`, removes `merge_ids` and moves their deals, leads, activities, files and tags to the kept record.
+         *     `values` sets the kept record's fields (pick each from any record); fields left out stay as they are, empty ones
+         *     are filled from the merged records.
+         */
+        post: operations["v1.duplicate.merge_57"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Duplicate groups: records that share an email or a phone number. Each group lists the full records to compare */
+        get: operations["v1.duplicate.index_58"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/companies/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge duplicates
+         * @description Keeps `keep_id`, removes `merge_ids` and moves their deals, leads, activities, files and tags to the kept record.
+         *     `values` sets the kept record's fields (pick each from any record); fields left out stay as they are, empty ones
+         *     are filled from the merged records.
+         */
+        post: operations["v1.duplicate.merge_59"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -782,6 +997,125 @@ export interface paths {
         post?: never;
         /** Delete a pipeline (not the default one, and only without deals) */
         delete: operations["pipelines.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dashboard tiles: open pipeline, won this month, win rate, new leads, overdue tasks */
+        get: operations["report.overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/pipeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Open deals per stage: count, value and probability-weighted value. `pipeline_id` defaults to the default pipeline */
+        get: operations["report.pipeline"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/win-rate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Win rate: won against closed deals, per month. `months` is 1 to 24 (default 9) */
+        get: operations["report.winRate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/sales-cycle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sales cycle length: average days from creation to a won close, per month. `months` is 1 to 24 (default 9) */
+        get: operations["report.salesCycle"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/leads-by-source": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Leads by source with the share converted. `months` is 1 to 24 (default 9) */
+        get: operations["report.leadsBySource"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Activity counts per user and type. `days` is 1 to 365 (default 30) */
+        get: operations["report.activities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tasks per user: open, overdue and completed in the last `days` days (1 to 365, default 30) */
+        get: operations["report.tasks"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1407,7 +1741,7 @@ export interface components {
             icon?: string | null;
             active?: boolean;
             /** @enum {string|null} */
-            permission_name?: "dashboard.view" | "users.view" | "users.create" | "users.update" | "users.delete" | "roles.view" | "roles.create" | "roles.update" | "roles.delete" | "menus.view" | "menus.create" | "menus.update" | "menus.delete" | "settings.view" | "settings.update" | "audit.view" | "notification_templates.view" | "notification_templates.update" | "companies.view" | "companies.create" | "companies.update" | "companies.delete" | "contacts.view" | "contacts.create" | "contacts.update" | "contacts.delete" | "leads.view" | "leads.create" | "leads.update" | "leads.delete" | "leads.view_all" | "pipelines.view" | "pipelines.create" | "pipelines.update" | "pipelines.delete" | "deals.view" | "deals.create" | "deals.update" | "deals.delete" | "deals.view_all" | "tags.view" | "tags.create" | "tags.update" | "tags.delete" | "activities.view" | "activities.create" | "activities.update" | "activities.delete" | "activities.view_all" | "email_templates.view" | "email_templates.create" | "email_templates.update" | "email_templates.delete" | "email_logs.view" | "email_logs.create" | "email_logs.view_all" | null;
+            permission_name?: "dashboard.view" | "reports.view" | "users.view" | "users.create" | "users.update" | "users.delete" | "roles.view" | "roles.create" | "roles.update" | "roles.delete" | "menus.view" | "menus.create" | "menus.update" | "menus.delete" | "settings.view" | "settings.update" | "audit.view" | "notification_templates.view" | "notification_templates.update" | "companies.view" | "companies.create" | "companies.update" | "companies.delete" | "contacts.view" | "contacts.create" | "contacts.update" | "contacts.delete" | "leads.view" | "leads.create" | "leads.update" | "leads.delete" | "leads.view_all" | "pipelines.view" | "pipelines.create" | "pipelines.update" | "pipelines.delete" | "deals.view" | "deals.create" | "deals.update" | "deals.delete" | "deals.view_all" | "tags.view" | "tags.create" | "tags.update" | "tags.delete" | "activities.view" | "activities.create" | "activities.update" | "activities.delete" | "activities.view_all" | "email_templates.view" | "email_templates.create" | "email_templates.update" | "email_templates.delete" | "email_logs.view" | "email_logs.create" | "email_logs.view_all" | null;
             path?: string | null;
         };
         /** StorePipelineRequest */
@@ -2316,6 +2650,248 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
+    "v1.crmCsv.export_50": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Transfer-Encoding": "chunked";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv; charset=UTF-8": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.crmCsv.import_51": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description Maximum file size: 2048 kilobytes.
+                     */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            type: string;
+                            file_name: string;
+                            status: string;
+                            imported: number;
+                            skipped: number;
+                            errors: unknown[];
+                            /** @constant */
+                            max_rows: 2000;
+                            /** Format: date-time */
+                            finished_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.crmCsv.export_52": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Transfer-Encoding": "chunked";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv; charset=UTF-8": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.crmCsv.import_53": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description Maximum file size: 2048 kilobytes.
+                     */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            type: string;
+                            file_name: string;
+                            status: string;
+                            imported: number;
+                            skipped: number;
+                            errors: unknown[];
+                            /** @constant */
+                            max_rows: 2000;
+                            /** Format: date-time */
+                            finished_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.crmCsv.export_54": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Transfer-Encoding": "chunked";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv; charset=UTF-8": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.crmCsv.import_55": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description Maximum file size: 2048 kilobytes.
+                     */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            type: string;
+                            file_name: string;
+                            status: string;
+                            imported: number;
+                            skipped: number;
+                            errors: unknown[];
+                            /** @constant */
+                            max_rows: 2000;
+                            /** Format: date-time */
+                            finished_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "crmCsv.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The import ID */
+                import: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            type: string;
+                            file_name: string;
+                            status: string;
+                            imported: string;
+                            skipped: string;
+                            errors: string;
+                            /** @constant */
+                            max_rows: 2000;
+                            finished_at: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
     "v1.dashboard": {
         parameters: {
             query?: never;
@@ -2475,6 +3051,144 @@ export interface operations {
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
             404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.duplicate.index_56": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.duplicate.merge_57": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    keep_id: number;
+                    merge_ids: number[];
+                    values?: {
+                        name?: string;
+                        /** Format: email */
+                        email?: string | null;
+                        phone?: string | null;
+                        job_title?: string | null;
+                        industry?: string | null;
+                        website?: string | null;
+                        address?: string | null;
+                        company_id?: number | null;
+                        owner_id?: number | null;
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            merged: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.duplicate.index_58": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.duplicate.merge_59": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    keep_id: number;
+                    merge_ids: number[];
+                    values?: {
+                        name?: string;
+                        /** Format: email */
+                        email?: string | null;
+                        phone?: string | null;
+                        job_title?: string | null;
+                        industry?: string | null;
+                        website?: string | null;
+                        address?: string | null;
+                        company_id?: number | null;
+                        owner_id?: number | null;
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            merged: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "email-logs.index": {
@@ -3633,6 +4347,215 @@ export interface operations {
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
             404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "report.overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            open_deals: number;
+                            open_value: string;
+                            won_this_month: number;
+                            won_value_this_month: string;
+                            win_rate: number | null;
+                            new_leads: string;
+                            overdue_tasks: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "report.pipeline": {
+        parameters: {
+            query?: {
+                pipeline_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: string[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "report.winRate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            rate: number | null;
+                            won: number;
+                            lost: number;
+                            months: {
+                                month: string;
+                                won: number;
+                                lost: number;
+                                rate: number | null;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "report.salesCycle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            average_days: number | null;
+                            months: unknown[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "report.leadsBySource": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            source: string;
+                            leads: number;
+                            converted: number;
+                            rate: number | null;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "report.activities": {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            user_id: number;
+                            user: string;
+                            total: number;
+                            types: {
+                                [key: string]: number;
+                            };
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "report.tasks": {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            user_id: number;
+                            user: string;
+                            open: number;
+                            overdue: number;
+                            completed: number;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "roles.index": {

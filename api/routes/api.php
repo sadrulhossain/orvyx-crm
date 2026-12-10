@@ -5,8 +5,10 @@ use App\Http\Controllers\Api\V1\AttachmentController;
 use App\Http\Controllers\Api\V1\AuditLogController;
 use App\Http\Controllers\Api\V1\CompanyController;
 use App\Http\Controllers\Api\V1\ContactController;
+use App\Http\Controllers\Api\V1\CrmCsvController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\DealController;
+use App\Http\Controllers\Api\V1\DuplicateController;
 use App\Http\Controllers\Api\V1\EmailLogController;
 use App\Http\Controllers\Api\V1\EmailTemplateController;
 use App\Http\Controllers\Api\V1\HealthController;
@@ -24,6 +26,7 @@ use App\Http\Controllers\Api\V1\OwnerController;
 use App\Http\Controllers\Api\V1\PermissionController;
 use App\Http\Controllers\Api\V1\PipelineController;
 use App\Http\Controllers\Api\V1\ProfileController;
+use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\RoleController;
 use App\Http\Controllers\Api\V1\SettingController;
 use App\Http\Controllers\Api\V1\SettingImageController;
@@ -88,6 +91,24 @@ Route::prefix('v1')->group(function (): void {
         // CRM
         Route::get('owners', OwnerController::class)->middleware('can:contacts.view');
         Route::post('leads/{lead}/convert', LeadConversionController::class);
+        foreach (['contacts', 'companies', 'deals'] as $type) {
+            Route::get("{$type}/export", [CrmCsvController::class, 'export'])->defaults('type', $type);
+            Route::post("{$type}/import", [CrmCsvController::class, 'import'])->defaults('type', $type);
+        }
+        foreach (['contacts', 'companies'] as $type) {
+            Route::get("{$type}/duplicates", [DuplicateController::class, 'index'])->defaults('type', $type);
+            Route::post("{$type}/merge", [DuplicateController::class, 'merge'])->defaults('type', $type);
+        }
+        Route::get('imports/{import}', [CrmCsvController::class, 'show']);
+        Route::prefix('reports')->middleware('can:reports.view')->group(function (): void {
+            Route::get('overview', [ReportController::class, 'overview']);
+            Route::get('pipeline', [ReportController::class, 'pipeline']);
+            Route::get('win-rate', [ReportController::class, 'winRate']);
+            Route::get('sales-cycle', [ReportController::class, 'salesCycle']);
+            Route::get('leads-by-source', [ReportController::class, 'leadsBySource']);
+            Route::get('activities', [ReportController::class, 'activities']);
+            Route::get('tasks', [ReportController::class, 'tasks']);
+        });
         Route::apiResource('companies', CompanyController::class);
         Route::apiResource('contacts', ContactController::class);
         Route::apiResource('leads', LeadController::class);

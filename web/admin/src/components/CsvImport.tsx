@@ -5,7 +5,25 @@ import { toast } from './Toast'
 
 export interface ImportReport {
   imported: number
+  skipped?: number
+  /** Present for queued imports (answer 202): poll `/v1/imports/{id}` until `done` or `failed`. */
+  id?: number
+  status?: 'queued' | 'running' | 'done' | 'failed'
   errors: { line: number; column: string; message: string }[]
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** A queued import is polled until the worker has finished it; a synchronous one answers with the report directly. */
+export async function finish(report: ImportReport, poll = 1500): Promise<ImportReport> {
+  let current = report
+
+  for (let i = 0; current.id !== undefined && (current.status === 'queued' || current.status === 'running') && i < 200; i++) {
+    await wait(poll)
+    current = ((await api.request('GET', `/v1/imports/${current.id}`)) as { data: ImportReport }).data
+  }
+
+  return current
 }
 
 /** Upload a CSV; on failure nothing is imported and every problem is listed with its line. */
@@ -24,8 +42,18 @@ export function CsvImport({ endpoint, columns, onDone }: { endpoint: string; col
     body.append('file', file)
 
     try {
-      const { data } = (await api.request('POST', endpoint, { body })) as { data: ImportReport }
-      toast.success(`Imported ${data.imported} rows`)
+      const started = ((await api.request('POST', endpoint, { body })) as { data: ImportReport }).data
+      if (started.status) setMessage('Import queued. This page updates when it is done.')
+      const data = await finish(started)
+
+      if (data.status === 'failed') {
+        setMessage('Nothing was imported. Fix these and try again.')
+        setErrors(data.errors)
+        return
+      }
+
+      setMessage(null)
+      toast.success(`Imported ${data.imported} rows${data.skipped ? `, skipped ${data.skipped} duplicates` : ''}`)
       onDone()
     } catch (error) {
       const failure = importFailure(error)
@@ -43,7 +71,7 @@ export function CsvImport({ endpoint, columns, onDone }: { endpoint: string; col
       </p>
       <input type="file" accept=".csv,text/csv" aria-label="CSV file" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
       {message && (
-        <p role="alert" className="text-danger">
+        <p role="alert" className={errors.length > 0 || !busy ? 'text-danger' : 'text-ink-muted'}>
           {message}
         </p>
       )}
